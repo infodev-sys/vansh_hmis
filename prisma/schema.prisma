@@ -1,0 +1,2295 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+
+model Hospital {
+  back_Subscription_hospitalId Subscription? @relation("Subscription_hospitalId")
+  back_SubscriptionPayment_hospitalId SubscriptionPayment[] @relation("SubscriptionPayment_hospitalId")
+  back_PatientAccount_hospitalId PatientAccount[] @relation("PatientAccount_hospitalId")
+  back_PortalRelease_hospitalId PortalRelease[] @relation("PortalRelease_hospitalId")
+  back_CommunicationConsent_hospitalId CommunicationConsent[] @relation("CommunicationConsent_hospitalId")
+  back_ScheduledMessage_hospitalId ScheduledMessage[] @relation("ScheduledMessage_hospitalId")
+  back_SupportTicket_hospitalId SupportTicket[] @relation("SupportTicket_hospitalId")
+  back_AIUsageLog_hospitalId AIUsageLog[] @relation("AIUsageLog_hospitalId")
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(150)
+  code String @db.VarChar(150)
+  email String? @db.VarChar(150)
+  phone String? @db.VarChar(150)
+  address String? @db.Text
+  active Boolean @default(true)
+  back_Branch_hospitalId Branch[] @relation("Branch_hospitalId")
+  back_Department_hospitalId Department[] @relation("Department_hospitalId")
+  back_User_hospitalId User[] @relation("User_hospitalId")
+  back_Patient_hospitalId Patient[] @relation("Patient_hospitalId")
+  back_PatientDocument_hospitalId PatientDocument[] @relation("PatientDocument_hospitalId")
+  back_PatientConsent_hospitalId PatientConsent[] @relation("PatientConsent_hospitalId")
+  back_Doctor_hospitalId Doctor[] @relation("Doctor_hospitalId")
+  back_DoctorSchedule_hospitalId DoctorSchedule[] @relation("DoctorSchedule_hospitalId")
+  back_Appointment_hospitalId Appointment[] @relation("Appointment_hospitalId")
+  back_OPDVisit_hospitalId OPDVisit[] @relation("OPDVisit_hospitalId")
+  back_Ward_hospitalId Ward[] @relation("Ward_hospitalId")
+  back_Room_hospitalId Room[] @relation("Room_hospitalId")
+  back_Bed_hospitalId Bed[] @relation("Bed_hospitalId")
+  back_IPDAdmission_hospitalId IPDAdmission[] @relation("IPDAdmission_hospitalId")
+  back_BedAllocation_hospitalId BedAllocation[] @relation("BedAllocation_hospitalId")
+  back_ClinicalNote_hospitalId ClinicalNote[] @relation("ClinicalNote_hospitalId")
+  back_VitalSign_hospitalId VitalSign[] @relation("VitalSign_hospitalId")
+  back_Diagnosis_hospitalId Diagnosis[] @relation("Diagnosis_hospitalId")
+  back_Prescription_hospitalId Prescription[] @relation("Prescription_hospitalId")
+  back_PrescriptionItem_hospitalId PrescriptionItem[] @relation("PrescriptionItem_hospitalId")
+  back_Invoice_hospitalId Invoice[] @relation("Invoice_hospitalId")
+  back_InvoiceItem_hospitalId InvoiceItem[] @relation("InvoiceItem_hospitalId")
+  back_Payment_hospitalId Payment[] @relation("Payment_hospitalId")
+  back_Refund_hospitalId Refund[] @relation("Refund_hospitalId")
+  back_Expense_hospitalId Expense[] @relation("Expense_hospitalId")
+  back_LedgerEntry_hospitalId LedgerEntry[] @relation("LedgerEntry_hospitalId")
+  back_DischargeSummary_hospitalId DischargeSummary[] @relation("DischargeSummary_hospitalId")
+  back_Notification_hospitalId Notification[] @relation("Notification_hospitalId")
+  back_AuditLog_hospitalId AuditLog[] @relation("AuditLog_hospitalId")
+  back_SystemSetting_hospitalId SystemSetting[] @relation("SystemSetting_hospitalId")
+  back_OrderRequest_hospitalId OrderRequest[] @relation("OrderRequest_hospitalId")
+  back_MedicationAdministration_hospitalId MedicationAdministration[] @relation("MedicationAdministration_hospitalId")
+  back_ModuleActivation_hospitalId ModuleActivation[] @relation("ModuleActivation_hospitalId")
+  back_MedicineCategory_hospitalId MedicineCategory[] @relation("MedicineCategory_hospitalId")
+  back_Manufacturer_hospitalId Manufacturer[] @relation("Manufacturer_hospitalId")
+  back_Supplier_hospitalId Supplier[] @relation("Supplier_hospitalId")
+  back_Medicine_hospitalId Medicine[] @relation("Medicine_hospitalId")
+  back_MedicineBatch_hospitalId MedicineBatch[] @relation("MedicineBatch_hospitalId")
+  back_PharmacySale_hospitalId PharmacySale[] @relation("PharmacySale_hospitalId")
+  back_PharmacySaleItem_hospitalId PharmacySaleItem[] @relation("PharmacySaleItem_hospitalId")
+  back_PharmacyReturn_hospitalId PharmacyReturn[] @relation("PharmacyReturn_hospitalId")
+  back_LaboratoryTest_hospitalId LaboratoryTest[] @relation("LaboratoryTest_hospitalId")
+  back_LaboratoryPackage_hospitalId LaboratoryPackage[] @relation("LaboratoryPackage_hospitalId")
+  back_LaboratoryOrder_hospitalId LaboratoryOrder[] @relation("LaboratoryOrder_hospitalId")
+  back_LaboratorySample_hospitalId LaboratorySample[] @relation("LaboratorySample_hospitalId")
+  back_LaboratoryResult_hospitalId LaboratoryResult[] @relation("LaboratoryResult_hospitalId")
+  back_LaboratoryReport_hospitalId LaboratoryReport[] @relation("LaboratoryReport_hospitalId")
+  back_RadiologyTest_hospitalId RadiologyTest[] @relation("RadiologyTest_hospitalId")
+  back_RadiologyOrder_hospitalId RadiologyOrder[] @relation("RadiologyOrder_hospitalId")
+  back_RadiologyReport_hospitalId RadiologyReport[] @relation("RadiologyReport_hospitalId")
+  back_MedicalRecord_hospitalId MedicalRecord[] @relation("MedicalRecord_hospitalId")
+  back_MedicalRecordVersion_hospitalId MedicalRecordVersion[] @relation("MedicalRecordVersion_hospitalId")
+  back_Allergy_hospitalId Allergy[] @relation("Allergy_hospitalId")
+  back_Immunization_hospitalId Immunization[] @relation("Immunization_hospitalId")
+  back_Employee_hospitalId Employee[] @relation("Employee_hospitalId")
+  back_Shift_hospitalId Shift[] @relation("Shift_hospitalId")
+  back_Attendance_hospitalId Attendance[] @relation("Attendance_hospitalId")
+  back_DutyRoster_hospitalId DutyRoster[] @relation("DutyRoster_hospitalId")
+  back_Leave_hospitalId Leave[] @relation("Leave_hospitalId")
+  back_SalaryStructure_hospitalId SalaryStructure[] @relation("SalaryStructure_hospitalId")
+  back_Payroll_hospitalId Payroll[] @relation("Payroll_hospitalId")
+  back_SalarySlip_hospitalId SalarySlip[] @relation("SalarySlip_hospitalId")
+  back_InventoryItem_hospitalId InventoryItem[] @relation("InventoryItem_hospitalId")
+  back_Warehouse_hospitalId Warehouse[] @relation("Warehouse_hospitalId")
+  back_WarehouseStock_hospitalId WarehouseStock[] @relation("WarehouseStock_hospitalId")
+  back_PurchaseRequisition_hospitalId PurchaseRequisition[] @relation("PurchaseRequisition_hospitalId")
+  back_PurchaseOrder_hospitalId PurchaseOrder[] @relation("PurchaseOrder_hospitalId")
+  back_PurchaseItem_hospitalId PurchaseItem[] @relation("PurchaseItem_hospitalId")
+  back_GoodsReceipt_hospitalId GoodsReceipt[] @relation("GoodsReceipt_hospitalId")
+  back_StockMovement_hospitalId StockMovement[] @relation("StockMovement_hospitalId")
+  back_StockTransfer_hospitalId StockTransfer[] @relation("StockTransfer_hospitalId")
+  back_Asset_hospitalId Asset[] @relation("Asset_hospitalId")
+  back_AssetMaintenance_hospitalId AssetMaintenance[] @relation("AssetMaintenance_hospitalId")
+  back_TPA_hospitalId TPA[] @relation("TPA_hospitalId")
+  back_InsuranceClaim_hospitalId InsuranceClaim[] @relation("InsuranceClaim_hospitalId")
+  back_JournalEntry_hospitalId JournalEntry[] @relation("JournalEntry_hospitalId")
+  back_EmergencyVisit_hospitalId EmergencyVisit[] @relation("EmergencyVisit_hospitalId")
+  back_OperationTheatre_hospitalId OperationTheatre[] @relation("OperationTheatre_hospitalId")
+  back_Surgery_hospitalId Surgery[] @relation("Surgery_hospitalId")
+  back_SurgicalConsent_hospitalId SurgicalConsent[] @relation("SurgicalConsent_hospitalId")
+  back_Ambulance_hospitalId Ambulance[] @relation("Ambulance_hospitalId")
+  back_BloodBank_hospitalId BloodBank[] @relation("BloodBank_hospitalId")
+  back_PatientFeedback_hospitalId PatientFeedback[] @relation("PatientFeedback_hospitalId")
+  back_MedicineMovement_hospitalId MedicineMovement[] @relation("MedicineMovement_hospitalId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([code])
+
+}
+
+model Branch {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Branch_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Branch_hospitalId_fk")
+  name String @db.VarChar(150)
+  code String @db.VarChar(150)
+  address String? @db.Text
+  active Boolean @default(true)
+  back_Department_branchId Department[] @relation("Department_branchId")
+  back_User_branchId User[] @relation("User_branchId")
+  back_Patient_branchId Patient[] @relation("Patient_branchId")
+  back_PatientDocument_branchId PatientDocument[] @relation("PatientDocument_branchId")
+  back_PatientConsent_branchId PatientConsent[] @relation("PatientConsent_branchId")
+  back_Doctor_branchId Doctor[] @relation("Doctor_branchId")
+  back_DoctorSchedule_branchId DoctorSchedule[] @relation("DoctorSchedule_branchId")
+  back_Appointment_branchId Appointment[] @relation("Appointment_branchId")
+  back_OPDVisit_branchId OPDVisit[] @relation("OPDVisit_branchId")
+  back_Ward_branchId Ward[] @relation("Ward_branchId")
+  back_Room_branchId Room[] @relation("Room_branchId")
+  back_Bed_branchId Bed[] @relation("Bed_branchId")
+  back_IPDAdmission_branchId IPDAdmission[] @relation("IPDAdmission_branchId")
+  back_BedAllocation_branchId BedAllocation[] @relation("BedAllocation_branchId")
+  back_ClinicalNote_branchId ClinicalNote[] @relation("ClinicalNote_branchId")
+  back_VitalSign_branchId VitalSign[] @relation("VitalSign_branchId")
+  back_Diagnosis_branchId Diagnosis[] @relation("Diagnosis_branchId")
+  back_Prescription_branchId Prescription[] @relation("Prescription_branchId")
+  back_PrescriptionItem_branchId PrescriptionItem[] @relation("PrescriptionItem_branchId")
+  back_Invoice_branchId Invoice[] @relation("Invoice_branchId")
+  back_InvoiceItem_branchId InvoiceItem[] @relation("InvoiceItem_branchId")
+  back_Payment_branchId Payment[] @relation("Payment_branchId")
+  back_Refund_branchId Refund[] @relation("Refund_branchId")
+  back_Expense_branchId Expense[] @relation("Expense_branchId")
+  back_LedgerEntry_branchId LedgerEntry[] @relation("LedgerEntry_branchId")
+  back_DischargeSummary_branchId DischargeSummary[] @relation("DischargeSummary_branchId")
+  back_AuditLog_branchId AuditLog[] @relation("AuditLog_branchId")
+  back_OrderRequest_branchId OrderRequest[] @relation("OrderRequest_branchId")
+  back_MedicationAdministration_branchId MedicationAdministration[] @relation("MedicationAdministration_branchId")
+  back_MedicineCategory_branchId MedicineCategory[] @relation("MedicineCategory_branchId")
+  back_Manufacturer_branchId Manufacturer[] @relation("Manufacturer_branchId")
+  back_Supplier_branchId Supplier[] @relation("Supplier_branchId")
+  back_Medicine_branchId Medicine[] @relation("Medicine_branchId")
+  back_MedicineBatch_branchId MedicineBatch[] @relation("MedicineBatch_branchId")
+  back_PharmacySale_branchId PharmacySale[] @relation("PharmacySale_branchId")
+  back_PharmacySaleItem_branchId PharmacySaleItem[] @relation("PharmacySaleItem_branchId")
+  back_PharmacyReturn_branchId PharmacyReturn[] @relation("PharmacyReturn_branchId")
+  back_LaboratoryTest_branchId LaboratoryTest[] @relation("LaboratoryTest_branchId")
+  back_LaboratoryPackage_branchId LaboratoryPackage[] @relation("LaboratoryPackage_branchId")
+  back_LaboratoryOrder_branchId LaboratoryOrder[] @relation("LaboratoryOrder_branchId")
+  back_LaboratorySample_branchId LaboratorySample[] @relation("LaboratorySample_branchId")
+  back_LaboratoryResult_branchId LaboratoryResult[] @relation("LaboratoryResult_branchId")
+  back_LaboratoryReport_branchId LaboratoryReport[] @relation("LaboratoryReport_branchId")
+  back_RadiologyTest_branchId RadiologyTest[] @relation("RadiologyTest_branchId")
+  back_RadiologyOrder_branchId RadiologyOrder[] @relation("RadiologyOrder_branchId")
+  back_RadiologyReport_branchId RadiologyReport[] @relation("RadiologyReport_branchId")
+  back_MedicalRecord_branchId MedicalRecord[] @relation("MedicalRecord_branchId")
+  back_MedicalRecordVersion_branchId MedicalRecordVersion[] @relation("MedicalRecordVersion_branchId")
+  back_Allergy_branchId Allergy[] @relation("Allergy_branchId")
+  back_Immunization_branchId Immunization[] @relation("Immunization_branchId")
+  back_Employee_branchId Employee[] @relation("Employee_branchId")
+  back_Shift_branchId Shift[] @relation("Shift_branchId")
+  back_Attendance_branchId Attendance[] @relation("Attendance_branchId")
+  back_DutyRoster_branchId DutyRoster[] @relation("DutyRoster_branchId")
+  back_Leave_branchId Leave[] @relation("Leave_branchId")
+  back_SalaryStructure_branchId SalaryStructure[] @relation("SalaryStructure_branchId")
+  back_Payroll_branchId Payroll[] @relation("Payroll_branchId")
+  back_SalarySlip_branchId SalarySlip[] @relation("SalarySlip_branchId")
+  back_InventoryItem_branchId InventoryItem[] @relation("InventoryItem_branchId")
+  back_Warehouse_branchId Warehouse[] @relation("Warehouse_branchId")
+  back_WarehouseStock_branchId WarehouseStock[] @relation("WarehouseStock_branchId")
+  back_PurchaseRequisition_branchId PurchaseRequisition[] @relation("PurchaseRequisition_branchId")
+  back_PurchaseOrder_branchId PurchaseOrder[] @relation("PurchaseOrder_branchId")
+  back_PurchaseItem_branchId PurchaseItem[] @relation("PurchaseItem_branchId")
+  back_GoodsReceipt_branchId GoodsReceipt[] @relation("GoodsReceipt_branchId")
+  back_StockMovement_branchId StockMovement[] @relation("StockMovement_branchId")
+  back_StockTransfer_branchId StockTransfer[] @relation("StockTransfer_branchId")
+  back_Asset_branchId Asset[] @relation("Asset_branchId")
+  back_AssetMaintenance_branchId AssetMaintenance[] @relation("AssetMaintenance_branchId")
+  back_TPA_branchId TPA[] @relation("TPA_branchId")
+  back_InsuranceClaim_branchId InsuranceClaim[] @relation("InsuranceClaim_branchId")
+  back_JournalEntry_branchId JournalEntry[] @relation("JournalEntry_branchId")
+  back_EmergencyVisit_branchId EmergencyVisit[] @relation("EmergencyVisit_branchId")
+  back_OperationTheatre_branchId OperationTheatre[] @relation("OperationTheatre_branchId")
+  back_Surgery_branchId Surgery[] @relation("Surgery_branchId")
+  back_SurgicalConsent_branchId SurgicalConsent[] @relation("SurgicalConsent_branchId")
+  back_Ambulance_branchId Ambulance[] @relation("Ambulance_branchId")
+  back_BloodBank_branchId BloodBank[] @relation("BloodBank_branchId")
+  back_PatientFeedback_branchId PatientFeedback[] @relation("PatientFeedback_branchId")
+  back_MedicineMovement_branchId MedicineMovement[] @relation("MedicineMovement_branchId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([hospitalId, code])
+  @@index([hospitalId])
+
+}
+
+model Department {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Department_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Department_hospitalId_fk")
+  branchId Int?
+  rel_branchId Branch? @relation("Department_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Department_branchId_fk")
+  name String @db.VarChar(150)
+  active Boolean @default(true)
+  back_Doctor_departmentId Doctor[] @relation("Doctor_departmentId")
+  back_Employee_departmentId Employee[] @relation("Employee_departmentId")
+  back_Asset_departmentId Asset[] @relation("Asset_departmentId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+
+}
+
+model User {
+  back_AIUsageLog_userId AIUsageLog[] @relation("AIUsageLog_userId")
+  id Int @id @default(autoincrement())
+  hospitalId Int?
+  rel_hospitalId Hospital? @relation("User_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "User_hospitalId_fk")
+  branchId Int?
+  rel_branchId Branch? @relation("User_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "User_branchId_fk")
+  name String @db.VarChar(150)
+  email String @db.VarChar(150)
+  passwordHash String @db.VarChar(150)
+  active Boolean @default(true)
+  image String? @db.VarChar(150)
+  sessionVersion Int @default(0)
+  back_UserRole_userId UserRole[] @relation("UserRole_userId")
+  back_Doctor_userId Doctor[] @relation("Doctor_userId")
+  back_ClinicalNote_authorId ClinicalNote[] @relation("ClinicalNote_authorId")
+  back_Notification_userId Notification[] @relation("Notification_userId")
+  back_AuditLog_userId AuditLog[] @relation("AuditLog_userId")
+  back_PasswordReset_userId PasswordReset[] @relation("PasswordReset_userId")
+  back_MedicationAdministration_administeredById MedicationAdministration[] @relation("MedicationAdministration_administeredById")
+  back_LaboratoryResult_enteredById LaboratoryResult[] @relation("LaboratoryResult_enteredById")
+  back_LaboratoryReport_approvedById LaboratoryReport[] @relation("LaboratoryReport_approvedById")
+  back_RadiologyReport_enteredById RadiologyReport[] @relation("RadiologyReport_enteredById")
+  back_RadiologyReport_approvedById RadiologyReport[] @relation("RadiologyReport_approvedById")
+  back_MedicalRecordVersion_authorId MedicalRecordVersion[] @relation("MedicalRecordVersion_authorId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([email])
+  @@index([hospitalId])
+  @@index([branchId])
+
+}
+
+model Role {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(150)
+  code String @db.VarChar(150)
+  back_RolePermission_roleId RolePermission[] @relation("RolePermission_roleId")
+  back_UserRole_roleId UserRole[] @relation("UserRole_roleId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([code])
+}
+
+model Permission {
+  id Int @id @default(autoincrement())
+  code String @db.VarChar(150)
+  name String @db.VarChar(150)
+  back_RolePermission_permissionId RolePermission[] @relation("RolePermission_permissionId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([code])
+}
+
+model RolePermission {
+  id Int @id @default(autoincrement())
+  roleId Int
+  rel_roleId Role @relation("RolePermission_roleId", fields: [roleId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RolePermission_roleId_fk")
+  permissionId Int
+  rel_permissionId Permission @relation("RolePermission_permissionId", fields: [permissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RolePermission_permissionId_fk")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+}
+
+model UserRole {
+  id Int @id @default(autoincrement())
+  userId Int
+  rel_userId User @relation("UserRole_userId", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "UserRole_userId_fk")
+  roleId Int
+  rel_roleId Role @relation("UserRole_roleId", fields: [roleId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "UserRole_roleId_fk")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([userId, roleId])
+  @@index([userId])
+  @@index([roleId])
+}
+
+model Patient {
+  back_PatientAccount_patientId PatientAccount? @relation("PatientAccount_patientId")
+  back_PortalRelease_patientId PortalRelease[] @relation("PortalRelease_patientId")
+  back_CommunicationConsent_patientId CommunicationConsent? @relation("CommunicationConsent_patientId")
+  back_ScheduledMessage_patientId ScheduledMessage[] @relation("ScheduledMessage_patientId")
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Patient_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Patient_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Patient_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Patient_branchId_fk")
+  uhid String @db.VarChar(150)
+  name String @db.VarChar(150)
+  dob DateTime?
+  gender String? @db.VarChar(150)
+  phone String? @db.VarChar(150)
+  email String? @db.VarChar(150)
+  address String? @db.Text
+  bloodGroup String? @db.VarChar(150)
+  emergencyContact String? @db.VarChar(150)
+  medicalHistory String? @db.Text
+  allergies String? @db.Text
+  insurance String? @db.Text
+  photo String? @db.VarChar(150)
+  back_PatientDocument_patientId PatientDocument[] @relation("PatientDocument_patientId")
+  back_PatientConsent_patientId PatientConsent[] @relation("PatientConsent_patientId")
+  back_Appointment_patientId Appointment[] @relation("Appointment_patientId")
+  back_OPDVisit_patientId OPDVisit[] @relation("OPDVisit_patientId")
+  back_IPDAdmission_patientId IPDAdmission[] @relation("IPDAdmission_patientId")
+  back_ClinicalNote_patientId ClinicalNote[] @relation("ClinicalNote_patientId")
+  back_VitalSign_patientId VitalSign[] @relation("VitalSign_patientId")
+  back_Diagnosis_patientId Diagnosis[] @relation("Diagnosis_patientId")
+  back_Prescription_patientId Prescription[] @relation("Prescription_patientId")
+  back_Invoice_patientId Invoice[] @relation("Invoice_patientId")
+  back_OrderRequest_patientId OrderRequest[] @relation("OrderRequest_patientId")
+  back_PharmacySale_patientId PharmacySale[] @relation("PharmacySale_patientId")
+  back_LaboratoryOrder_patientId LaboratoryOrder[] @relation("LaboratoryOrder_patientId")
+  back_RadiologyOrder_patientId RadiologyOrder[] @relation("RadiologyOrder_patientId")
+  back_MedicalRecord_patientId MedicalRecord[] @relation("MedicalRecord_patientId")
+  back_Allergy_patientId Allergy[] @relation("Allergy_patientId")
+  back_Immunization_patientId Immunization[] @relation("Immunization_patientId")
+  back_InsuranceClaim_patientId InsuranceClaim[] @relation("InsuranceClaim_patientId")
+  back_EmergencyVisit_patientId EmergencyVisit[] @relation("EmergencyVisit_patientId")
+  back_Surgery_patientId Surgery[] @relation("Surgery_patientId")
+  back_PatientFeedback_patientId PatientFeedback[] @relation("PatientFeedback_patientId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([hospitalId, uhid])
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([hospitalId, branchId])
+
+}
+
+model PatientDocument {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PatientDocument_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientDocument_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PatientDocument_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientDocument_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("PatientDocument_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientDocument_patientId_fk")
+  title String @db.VarChar(150)
+  filePath String @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+}
+
+model PatientConsent {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PatientConsent_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientConsent_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PatientConsent_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientConsent_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("PatientConsent_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientConsent_patientId_fk")
+  consentType String @db.VarChar(150)
+  granted Boolean @default(false)
+  notes String? @db.Text
+  back_SurgicalConsent_patientConsentId SurgicalConsent[] @relation("SurgicalConsent_patientConsentId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+
+}
+
+model Doctor {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Doctor_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Doctor_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Doctor_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Doctor_branchId_fk")
+  departmentId Int?
+  rel_departmentId Department? @relation("Doctor_departmentId", fields: [departmentId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Doctor_departmentId_fk")
+  userId Int?
+  rel_userId User? @relation("Doctor_userId", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Doctor_userId_fk")
+  name String @db.VarChar(150)
+  specialization String @db.VarChar(150)
+  fee Decimal @db.Decimal(14,2) @default(0)
+  phone String? @db.VarChar(150)
+  active Boolean @default(true)
+  back_DoctorSchedule_doctorId DoctorSchedule[] @relation("DoctorSchedule_doctorId")
+  back_Appointment_doctorId Appointment[] @relation("Appointment_doctorId")
+  back_OPDVisit_doctorId OPDVisit[] @relation("OPDVisit_doctorId")
+  back_IPDAdmission_doctorId IPDAdmission[] @relation("IPDAdmission_doctorId")
+  back_Prescription_doctorId Prescription[] @relation("Prescription_doctorId")
+  back_LaboratoryOrder_doctorId LaboratoryOrder[] @relation("LaboratoryOrder_doctorId")
+  back_RadiologyOrder_doctorId RadiologyOrder[] @relation("RadiologyOrder_doctorId")
+  back_MedicalRecord_doctorId MedicalRecord[] @relation("MedicalRecord_doctorId")
+  back_EmergencyVisit_doctorId EmergencyVisit[] @relation("EmergencyVisit_doctorId")
+  back_Surgery_surgeonId Surgery[] @relation("Surgery_surgeonId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([departmentId])
+  @@index([userId])
+
+}
+
+model DoctorSchedule {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("DoctorSchedule_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DoctorSchedule_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("DoctorSchedule_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DoctorSchedule_branchId_fk")
+  doctorId Int
+  rel_doctorId Doctor @relation("DoctorSchedule_doctorId", fields: [doctorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DoctorSchedule_doctorId_fk")
+  startAt DateTime
+  endAt DateTime
+  type String @db.VarChar(150) @default("AVAILABLE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([doctorId])
+}
+
+model Appointment {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Appointment_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Appointment_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Appointment_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Appointment_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("Appointment_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Appointment_patientId_fk")
+  doctorId Int
+  rel_doctorId Doctor @relation("Appointment_doctorId", fields: [doctorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Appointment_doctorId_fk")
+  startAt DateTime
+  endAt DateTime
+  status String @db.VarChar(150) @default("BOOKED")
+  token String? @db.VarChar(150)
+  reason String? @db.Text
+  back_OPDVisit_appointmentId OPDVisit[] @relation("OPDVisit_appointmentId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+  @@index([doctorId])
+  @@index([hospitalId, branchId])
+}
+
+model OPDVisit {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("OPDVisit_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OPDVisit_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("OPDVisit_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OPDVisit_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("OPDVisit_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OPDVisit_patientId_fk")
+  doctorId Int
+  rel_doctorId Doctor @relation("OPDVisit_doctorId", fields: [doctorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OPDVisit_doctorId_fk")
+  appointmentId Int?
+  rel_appointmentId Appointment? @relation("OPDVisit_appointmentId", fields: [appointmentId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OPDVisit_appointmentId_fk")
+  visitNo String @db.VarChar(150)
+  complaint String? @db.Text
+  status String @db.VarChar(150) @default("OPEN")
+  followUp DateTime?
+  referral String? @db.Text
+  back_ClinicalNote_opdVisitId ClinicalNote[] @relation("ClinicalNote_opdVisitId")
+  back_VitalSign_opdVisitId VitalSign[] @relation("VitalSign_opdVisitId")
+  back_Diagnosis_opdVisitId Diagnosis[] @relation("Diagnosis_opdVisitId")
+  back_Prescription_opdVisitId Prescription[] @relation("Prescription_opdVisitId")
+  back_Invoice_opdVisitId Invoice[] @relation("Invoice_opdVisitId")
+  back_OrderRequest_opdVisitId OrderRequest[] @relation("OrderRequest_opdVisitId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([hospitalId, visitNo])
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+  @@index([doctorId])
+  @@index([appointmentId])
+}
+
+model Ward {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Ward_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Ward_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Ward_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Ward_branchId_fk")
+  name String @db.VarChar(150)
+  back_Room_wardId Room[] @relation("Room_wardId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+}
+
+model Room {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Room_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Room_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Room_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Room_branchId_fk")
+  wardId Int
+  rel_wardId Ward @relation("Room_wardId", fields: [wardId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Room_wardId_fk")
+  name String @db.VarChar(150)
+  dailyRate Decimal @db.Decimal(14,2) @default(0)
+  back_Bed_roomId Bed[] @relation("Bed_roomId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([wardId])
+}
+
+model Bed {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Bed_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Bed_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Bed_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Bed_branchId_fk")
+  roomId Int
+  rel_roomId Room @relation("Bed_roomId", fields: [roomId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Bed_roomId_fk")
+  name String @db.VarChar(150)
+  active Boolean @default(true)
+  back_BedAllocation_bedId BedAllocation[] @relation("BedAllocation_bedId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([roomId])
+}
+
+model IPDAdmission {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("IPDAdmission_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "IPDAdmission_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("IPDAdmission_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "IPDAdmission_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("IPDAdmission_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "IPDAdmission_patientId_fk")
+  doctorId Int
+  rel_doctorId Doctor @relation("IPDAdmission_doctorId", fields: [doctorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "IPDAdmission_doctorId_fk")
+  admissionNo String @db.VarChar(150)
+  admittedAt DateTime
+  status String @db.VarChar(150) @default("ADMITTED")
+  dischargedAt DateTime?
+  reason String? @db.Text
+  back_BedAllocation_admissionId BedAllocation[] @relation("BedAllocation_admissionId")
+  back_ClinicalNote_admissionId ClinicalNote[] @relation("ClinicalNote_admissionId")
+  back_VitalSign_admissionId VitalSign[] @relation("VitalSign_admissionId")
+  back_Diagnosis_admissionId Diagnosis[] @relation("Diagnosis_admissionId")
+  back_Prescription_admissionId Prescription[] @relation("Prescription_admissionId")
+  back_Invoice_admissionId Invoice[] @relation("Invoice_admissionId")
+  back_DischargeSummary_admissionId DischargeSummary? @relation("DischargeSummary_admissionId")
+  back_OrderRequest_admissionId OrderRequest[] @relation("OrderRequest_admissionId")
+  back_MedicationAdministration_admissionId MedicationAdministration[] @relation("MedicationAdministration_admissionId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([hospitalId, admissionNo])
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+  @@index([doctorId])
+}
+
+model BedAllocation {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("BedAllocation_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "BedAllocation_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("BedAllocation_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "BedAllocation_branchId_fk")
+  admissionId Int
+  rel_admissionId IPDAdmission @relation("BedAllocation_admissionId", fields: [admissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "BedAllocation_admissionId_fk")
+  bedId Int
+  rel_bedId Bed @relation("BedAllocation_bedId", fields: [bedId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "BedAllocation_bedId_fk")
+  startAt DateTime
+  endAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([admissionId])
+  @@index([bedId])
+  @@index([hospitalId, branchId])
+}
+
+model ClinicalNote {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("ClinicalNote_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ClinicalNote_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("ClinicalNote_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ClinicalNote_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("ClinicalNote_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ClinicalNote_patientId_fk")
+  opdVisitId Int?
+  rel_opdVisitId OPDVisit? @relation("ClinicalNote_opdVisitId", fields: [opdVisitId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ClinicalNote_opdVisitId_fk")
+  admissionId Int?
+  rel_admissionId IPDAdmission? @relation("ClinicalNote_admissionId", fields: [admissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ClinicalNote_admissionId_fk")
+  authorId Int
+  rel_authorId User @relation("ClinicalNote_authorId", fields: [authorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ClinicalNote_authorId_fk")
+  noteType String @db.VarChar(150)
+  notes String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+  @@index([opdVisitId])
+  @@index([admissionId])
+  @@index([authorId])
+}
+
+model VitalSign {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("VitalSign_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "VitalSign_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("VitalSign_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "VitalSign_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("VitalSign_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "VitalSign_patientId_fk")
+  opdVisitId Int?
+  rel_opdVisitId OPDVisit? @relation("VitalSign_opdVisitId", fields: [opdVisitId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "VitalSign_opdVisitId_fk")
+  admissionId Int?
+  rel_admissionId IPDAdmission? @relation("VitalSign_admissionId", fields: [admissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "VitalSign_admissionId_fk")
+  bloodPressure String? @db.VarChar(150)
+  pulse Int?
+  temperature String? @db.VarChar(150)
+  oxygen Int?
+  weight String? @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+  @@index([opdVisitId])
+  @@index([admissionId])
+}
+
+model Diagnosis {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Diagnosis_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Diagnosis_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Diagnosis_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Diagnosis_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("Diagnosis_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Diagnosis_patientId_fk")
+  opdVisitId Int?
+  rel_opdVisitId OPDVisit? @relation("Diagnosis_opdVisitId", fields: [opdVisitId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Diagnosis_opdVisitId_fk")
+  admissionId Int?
+  rel_admissionId IPDAdmission? @relation("Diagnosis_admissionId", fields: [admissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Diagnosis_admissionId_fk")
+  code String? @db.VarChar(150)
+  description String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+  @@index([opdVisitId])
+  @@index([admissionId])
+}
+
+model Prescription {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Prescription_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Prescription_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Prescription_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Prescription_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("Prescription_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Prescription_patientId_fk")
+  doctorId Int
+  rel_doctorId Doctor @relation("Prescription_doctorId", fields: [doctorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Prescription_doctorId_fk")
+  opdVisitId Int?
+  rel_opdVisitId OPDVisit? @relation("Prescription_opdVisitId", fields: [opdVisitId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Prescription_opdVisitId_fk")
+  admissionId Int?
+  rel_admissionId IPDAdmission? @relation("Prescription_admissionId", fields: [admissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Prescription_admissionId_fk")
+  notes String? @db.Text
+  back_PrescriptionItem_prescriptionId PrescriptionItem[] @relation("PrescriptionItem_prescriptionId")
+  back_PharmacySale_prescriptionId PharmacySale[] @relation("PharmacySale_prescriptionId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+  @@index([doctorId])
+  @@index([opdVisitId])
+  @@index([admissionId])
+
+}
+
+model PrescriptionItem {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PrescriptionItem_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PrescriptionItem_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PrescriptionItem_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PrescriptionItem_branchId_fk")
+  prescriptionId Int
+  rel_prescriptionId Prescription @relation("PrescriptionItem_prescriptionId", fields: [prescriptionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PrescriptionItem_prescriptionId_fk")
+  medicine String @db.VarChar(150)
+  dosage String @db.VarChar(150)
+  frequency String @db.VarChar(150)
+  duration String @db.VarChar(150)
+  instructions String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([prescriptionId])
+}
+
+model Invoice {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Invoice_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Invoice_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Invoice_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Invoice_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("Invoice_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Invoice_patientId_fk")
+  opdVisitId Int?
+  rel_opdVisitId OPDVisit? @relation("Invoice_opdVisitId", fields: [opdVisitId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Invoice_opdVisitId_fk")
+  admissionId Int?
+  rel_admissionId IPDAdmission? @relation("Invoice_admissionId", fields: [admissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Invoice_admissionId_fk")
+  invoiceNo String @db.VarChar(150)
+  status String @db.VarChar(150) @default("OPEN")
+  total Decimal @db.Decimal(14,2) @default(0)
+  paid Decimal @db.Decimal(14,2) @default(0)
+  back_InvoiceItem_invoiceId InvoiceItem[] @relation("InvoiceItem_invoiceId")
+  back_Payment_invoiceId Payment[] @relation("Payment_invoiceId")
+  back_Refund_invoiceId Refund[] @relation("Refund_invoiceId")
+  back_LedgerEntry_invoiceId LedgerEntry[] @relation("LedgerEntry_invoiceId")
+  back_PharmacySale_invoiceId PharmacySale[] @relation("PharmacySale_invoiceId")
+  back_LaboratoryOrder_invoiceId LaboratoryOrder[] @relation("LaboratoryOrder_invoiceId")
+  back_RadiologyOrder_invoiceId RadiologyOrder[] @relation("RadiologyOrder_invoiceId")
+  back_InsuranceClaim_invoiceId InsuranceClaim[] @relation("InsuranceClaim_invoiceId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([hospitalId, invoiceNo])
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+  @@index([opdVisitId])
+  @@index([admissionId])
+  @@index([hospitalId, branchId])
+
+}
+
+model InvoiceItem {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("InvoiceItem_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InvoiceItem_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("InvoiceItem_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InvoiceItem_branchId_fk")
+  invoiceId Int
+  rel_invoiceId Invoice @relation("InvoiceItem_invoiceId", fields: [invoiceId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InvoiceItem_invoiceId_fk")
+  description String @db.VarChar(150)
+  quantity Int @default(1)
+  unitPrice Decimal @db.Decimal(14,2) @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([invoiceId])
+}
+
+model Payment {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Payment_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Payment_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Payment_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Payment_branchId_fk")
+  invoiceId Int
+  rel_invoiceId Invoice @relation("Payment_invoiceId", fields: [invoiceId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Payment_invoiceId_fk")
+  amount Decimal @db.Decimal(14,2)
+  method String @db.VarChar(150)
+  reference String? @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([invoiceId])
+}
+
+model Refund {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Refund_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Refund_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Refund_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Refund_branchId_fk")
+  invoiceId Int
+  rel_invoiceId Invoice @relation("Refund_invoiceId", fields: [invoiceId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Refund_invoiceId_fk")
+  amount Decimal @db.Decimal(14,2)
+  reason String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([invoiceId])
+}
+
+model Expense {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Expense_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Expense_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Expense_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Expense_branchId_fk")
+  description String @db.VarChar(150)
+  amount Decimal @db.Decimal(14,2)
+  category String @db.VarChar(150)
+  date DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+}
+
+model LedgerEntry {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("LedgerEntry_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LedgerEntry_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("LedgerEntry_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LedgerEntry_branchId_fk")
+  invoiceId Int?
+  rel_invoiceId Invoice? @relation("LedgerEntry_invoiceId", fields: [invoiceId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LedgerEntry_invoiceId_fk")
+  direction String @db.VarChar(150)
+  amount Decimal @db.Decimal(14,2)
+  description String @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([invoiceId])
+}
+
+model DischargeSummary {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("DischargeSummary_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DischargeSummary_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("DischargeSummary_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DischargeSummary_branchId_fk")
+  admissionId Int
+  rel_admissionId IPDAdmission @relation("DischargeSummary_admissionId", fields: [admissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DischargeSummary_admissionId_fk")
+  summary String @db.Text
+  instructions String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([admissionId])
+  @@index([hospitalId])
+  @@index([branchId])
+}
+
+model WebsitePage {
+  id Int @id @default(autoincrement())
+  slug String @db.VarChar(150)
+  title String @db.VarChar(150)
+  content String @db.Text
+  published Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([slug])
+}
+
+model DemoRequest {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(150)
+  hospital String @db.VarChar(150)
+  email String @db.VarChar(150)
+  phone String? @db.VarChar(150)
+  message String? @db.Text
+  status String @db.VarChar(150) @default("NEW")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Notification {
+  id Int @id @default(autoincrement())
+  hospitalId Int?
+  rel_hospitalId Hospital? @relation("Notification_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Notification_hospitalId_fk")
+  userId Int
+  rel_userId User @relation("Notification_userId", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Notification_userId_fk")
+  message String @db.Text
+  read Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([userId])
+}
+
+model AuditLog {
+  id Int @id @default(autoincrement())
+  hospitalId Int?
+  rel_hospitalId Hospital? @relation("AuditLog_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "AuditLog_hospitalId_fk")
+  branchId Int?
+  rel_branchId Branch? @relation("AuditLog_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "AuditLog_branchId_fk")
+  userId Int?
+  rel_userId User? @relation("AuditLog_userId", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "AuditLog_userId_fk")
+  action String @db.VarChar(150)
+  entity String @db.VarChar(150)
+  recordId Int?
+  detail String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([userId])
+  @@index([hospitalId, branchId])
+}
+
+model SystemSetting {
+  id Int @id @default(autoincrement())
+  hospitalId Int?
+  rel_hospitalId Hospital? @relation("SystemSetting_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SystemSetting_hospitalId_fk")
+  key String @db.VarChar(150)
+  value String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+}
+
+model PasswordReset {
+  id Int @id @default(autoincrement())
+  userId Int
+  rel_userId User @relation("PasswordReset_userId", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PasswordReset_userId_fk")
+  tokenHash String @db.VarChar(150)
+  expiresAt DateTime
+  used Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([tokenHash])
+  @@index([userId])
+}
+
+model OrderRequest {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("OrderRequest_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OrderRequest_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("OrderRequest_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OrderRequest_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("OrderRequest_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OrderRequest_patientId_fk")
+  opdVisitId Int?
+  rel_opdVisitId OPDVisit? @relation("OrderRequest_opdVisitId", fields: [opdVisitId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OrderRequest_opdVisitId_fk")
+  admissionId Int?
+  rel_admissionId IPDAdmission? @relation("OrderRequest_admissionId", fields: [admissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OrderRequest_admissionId_fk")
+  type String @db.VarChar(150)
+  description String @db.Text
+  status String @db.VarChar(150) @default("REQUESTED")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([patientId])
+  @@index([opdVisitId])
+  @@index([admissionId])
+}
+
+model MedicationAdministration {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("MedicationAdministration_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicationAdministration_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("MedicationAdministration_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicationAdministration_branchId_fk")
+  admissionId Int
+  rel_admissionId IPDAdmission @relation("MedicationAdministration_admissionId", fields: [admissionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicationAdministration_admissionId_fk")
+  medicine String @db.VarChar(150)
+  dosage String @db.VarChar(150)
+  administeredAt DateTime
+  administeredById Int
+  rel_administeredById User @relation("MedicationAdministration_administeredById", fields: [administeredById], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicationAdministration_administeredById_fk")
+  notes String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId])
+  @@index([branchId])
+  @@index([admissionId])
+  @@index([administeredById])
+}
+
+model PricingPlan {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(150)
+  price Decimal @db.Decimal(14,2)
+  features String @db.Text
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Testimonial {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(150)
+  organization String @db.VarChar(150)
+  quote String @db.Text
+  verified Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ModuleActivation {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("ModuleActivation_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ModuleActivation_hospitalId_fk")
+  module String @db.VarChar(150)
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([hospitalId, module])
+  @@index([hospitalId])
+}
+
+model MedicineCategory {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("MedicineCategory_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicineCategory_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("MedicineCategory_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicineCategory_branchId_fk")
+  name String @db.VarChar(150)
+  back_Medicine_categoryId Medicine[] @relation("Medicine_categoryId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "MedicineCategory_hospitalId_idx")
+  @@index([branchId], map: "MedicineCategory_branchId_idx")
+  @@unique([hospitalId, branchId, name], map: "MedicineCategory_scope_key")
+
+}
+
+model Manufacturer {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Manufacturer_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Manufacturer_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Manufacturer_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Manufacturer_branchId_fk")
+  name String @db.VarChar(150)
+  phone String? @db.VarChar(150)
+  back_Medicine_manufacturerId Medicine[] @relation("Medicine_manufacturerId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Manufacturer_hospitalId_idx")
+  @@index([branchId], map: "Manufacturer_branchId_idx")
+  @@unique([hospitalId, branchId, name], map: "Manufacturer_scope_key")
+
+}
+
+model Supplier {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Supplier_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Supplier_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Supplier_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Supplier_branchId_fk")
+  name String @db.VarChar(150)
+  phone String? @db.VarChar(150)
+  email String? @db.VarChar(150)
+  address String? @db.Text
+  taxNumber String? @db.VarChar(150)
+  back_PurchaseOrder_supplierId PurchaseOrder[] @relation("PurchaseOrder_supplierId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Supplier_hospitalId_idx")
+  @@index([branchId], map: "Supplier_branchId_idx")
+  @@unique([hospitalId, branchId, name], map: "Supplier_scope_key")
+
+}
+
+model Medicine {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Medicine_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Medicine_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Medicine_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Medicine_branchId_fk")
+  name String @db.VarChar(150)
+  sku String @db.VarChar(150)
+  genericName String? @db.VarChar(150)
+  categoryId Int?
+  rel_categoryId MedicineCategory? @relation("Medicine_categoryId", fields: [categoryId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Medicine_categoryId_fk")
+  manufacturerId Int?
+  rel_manufacturerId Manufacturer? @relation("Medicine_manufacturerId", fields: [manufacturerId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Medicine_manufacturerId_fk")
+  sellingPrice Decimal @db.Decimal(14,2) @default(0)
+  reorderLevel Int @default(10)
+  active Boolean @default(true)
+  back_MedicineBatch_medicineId MedicineBatch[] @relation("MedicineBatch_medicineId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Medicine_hospitalId_idx")
+  @@index([branchId], map: "Medicine_branchId_idx")
+  @@index([categoryId], map: "Medicine_categoryId_idx")
+  @@index([manufacturerId], map: "Medicine_manufacturerId_idx")
+  @@unique([hospitalId, branchId, sku], map: "Medicine_scope_key")
+
+}
+
+model MedicineBatch {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("MedicineBatch_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicineBatch_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("MedicineBatch_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicineBatch_branchId_fk")
+  medicineId Int
+  rel_medicineId Medicine @relation("MedicineBatch_medicineId", fields: [medicineId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicineBatch_medicineId_fk")
+  batchNo String @db.VarChar(150)
+  expiryDate DateTime
+  quantity Int @default(0)
+  unitCost Decimal @db.Decimal(14,2) @default(0)
+  sellingPrice Decimal @db.Decimal(14,2) @default(0)
+  back_PharmacySaleItem_batchId PharmacySaleItem[] @relation("PharmacySaleItem_batchId")
+  back_MedicineMovement_batchId MedicineMovement[] @relation("MedicineMovement_batchId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "MedicineBatch_hospitalId_idx")
+  @@index([branchId], map: "MedicineBatch_branchId_idx")
+  @@index([medicineId], map: "MedicineBatch_medicineId_idx")
+  @@unique([hospitalId, branchId, medicineId, batchNo], map: "MedicineBatch_scope_key")
+
+}
+
+model PharmacySale {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PharmacySale_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacySale_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PharmacySale_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacySale_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("PharmacySale_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacySale_patientId_fk")
+  prescriptionId Int?
+  rel_prescriptionId Prescription? @relation("PharmacySale_prescriptionId", fields: [prescriptionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacySale_prescriptionId_fk")
+  invoiceId Int
+  rel_invoiceId Invoice @relation("PharmacySale_invoiceId", fields: [invoiceId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacySale_invoiceId_fk")
+  total Decimal @db.Decimal(14,2) @default(0)
+  back_PharmacySaleItem_saleId PharmacySaleItem[] @relation("PharmacySaleItem_saleId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "PharmacySale_hospitalId_idx")
+  @@index([branchId], map: "PharmacySale_branchId_idx")
+  @@index([patientId], map: "PharmacySale_patientId_idx")
+  @@index([prescriptionId], map: "PharmacySale_prescriptionId_idx")
+  @@index([invoiceId], map: "PharmacySale_invoiceId_idx")
+
+}
+
+model PharmacySaleItem {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PharmacySaleItem_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacySaleItem_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PharmacySaleItem_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacySaleItem_branchId_fk")
+  saleId Int
+  rel_saleId PharmacySale @relation("PharmacySaleItem_saleId", fields: [saleId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacySaleItem_saleId_fk")
+  batchId Int
+  rel_batchId MedicineBatch @relation("PharmacySaleItem_batchId", fields: [batchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacySaleItem_batchId_fk")
+  quantity Int
+  unitPrice Decimal @db.Decimal(14,2)
+  back_PharmacyReturn_saleItemId PharmacyReturn[] @relation("PharmacyReturn_saleItemId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "PharmacySaleItem_hospitalId_idx")
+  @@index([branchId], map: "PharmacySaleItem_branchId_idx")
+  @@index([saleId], map: "PharmacySaleItem_saleId_idx")
+  @@index([batchId], map: "PharmacySaleItem_batchId_idx")
+
+}
+
+model PharmacyReturn {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PharmacyReturn_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacyReturn_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PharmacyReturn_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacyReturn_branchId_fk")
+  saleItemId Int
+  rel_saleItemId PharmacySaleItem @relation("PharmacyReturn_saleItemId", fields: [saleItemId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PharmacyReturn_saleItemId_fk")
+  quantity Int
+  reason String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "PharmacyReturn_hospitalId_idx")
+  @@index([branchId], map: "PharmacyReturn_branchId_idx")
+  @@index([saleItemId], map: "PharmacyReturn_saleItemId_idx")
+}
+
+model LaboratoryTest {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("LaboratoryTest_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryTest_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("LaboratoryTest_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryTest_branchId_fk")
+  name String @db.VarChar(150)
+  code String @db.VarChar(150)
+  category String? @db.VarChar(150)
+  price Decimal @db.Decimal(14,2) @default(0)
+  referenceRange String? @db.VarChar(150)
+  unit String? @db.VarChar(150)
+  back_LaboratoryOrder_testId LaboratoryOrder[] @relation("LaboratoryOrder_testId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "LaboratoryTest_hospitalId_idx")
+  @@index([branchId], map: "LaboratoryTest_branchId_idx")
+  @@unique([hospitalId, branchId, code], map: "LaboratoryTest_scope_key")
+
+}
+
+model LaboratoryPackage {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("LaboratoryPackage_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryPackage_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("LaboratoryPackage_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryPackage_branchId_fk")
+  name String @db.VarChar(150)
+  description String? @db.Text
+  price Decimal @db.Decimal(14,2) @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "LaboratoryPackage_hospitalId_idx")
+  @@index([branchId], map: "LaboratoryPackage_branchId_idx")
+  @@unique([hospitalId, branchId, name], map: "LaboratoryPackage_scope_key")
+}
+
+model LaboratoryOrder {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("LaboratoryOrder_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryOrder_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("LaboratoryOrder_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryOrder_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("LaboratoryOrder_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryOrder_patientId_fk")
+  doctorId Int
+  rel_doctorId Doctor @relation("LaboratoryOrder_doctorId", fields: [doctorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryOrder_doctorId_fk")
+  testId Int
+  rel_testId LaboratoryTest @relation("LaboratoryOrder_testId", fields: [testId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryOrder_testId_fk")
+  invoiceId Int?
+  rel_invoiceId Invoice? @relation("LaboratoryOrder_invoiceId", fields: [invoiceId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryOrder_invoiceId_fk")
+  status String @db.VarChar(150) @default("ORDERED")
+  back_LaboratorySample_orderId LaboratorySample[] @relation("LaboratorySample_orderId")
+  back_LaboratoryResult_orderId LaboratoryResult[] @relation("LaboratoryResult_orderId")
+  back_LaboratoryReport_orderId LaboratoryReport[] @relation("LaboratoryReport_orderId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "LaboratoryOrder_hospitalId_idx")
+  @@index([branchId], map: "LaboratoryOrder_branchId_idx")
+  @@index([patientId], map: "LaboratoryOrder_patientId_idx")
+  @@index([doctorId], map: "LaboratoryOrder_doctorId_idx")
+  @@index([testId], map: "LaboratoryOrder_testId_idx")
+  @@index([invoiceId], map: "LaboratoryOrder_invoiceId_idx")
+
+}
+
+model LaboratorySample {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("LaboratorySample_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratorySample_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("LaboratorySample_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratorySample_branchId_fk")
+  orderId Int
+  rel_orderId LaboratoryOrder @relation("LaboratorySample_orderId", fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratorySample_orderId_fk")
+  barcode String @db.VarChar(150)
+  collectedAt DateTime
+  status String @db.VarChar(150) @default("COLLECTED")
+  rejectionReason String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "LaboratorySample_hospitalId_idx")
+  @@index([branchId], map: "LaboratorySample_branchId_idx")
+  @@index([orderId], map: "LaboratorySample_orderId_idx")
+  @@unique([hospitalId, branchId, orderId], map: "LaboratorySample_scope_key")
+}
+
+model LaboratoryResult {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("LaboratoryResult_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryResult_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("LaboratoryResult_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryResult_branchId_fk")
+  orderId Int
+  rel_orderId LaboratoryOrder @relation("LaboratoryResult_orderId", fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryResult_orderId_fk")
+  value String @db.VarChar(150)
+  unit String? @db.VarChar(150)
+  referenceRange String? @db.VarChar(150)
+  abnormal Boolean @default(false)
+  enteredById Int
+  rel_enteredById User @relation("LaboratoryResult_enteredById", fields: [enteredById], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryResult_enteredById_fk")
+  back_LaboratoryReport_resultId LaboratoryReport[] @relation("LaboratoryReport_resultId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "LaboratoryResult_hospitalId_idx")
+  @@index([branchId], map: "LaboratoryResult_branchId_idx")
+  @@index([orderId], map: "LaboratoryResult_orderId_idx")
+  @@index([enteredById], map: "LaboratoryResult_enteredById_idx")
+  @@unique([hospitalId, branchId, orderId], map: "LaboratoryResult_scope_key")
+
+}
+
+model LaboratoryReport {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("LaboratoryReport_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryReport_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("LaboratoryReport_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryReport_branchId_fk")
+  orderId Int
+  rel_orderId LaboratoryOrder @relation("LaboratoryReport_orderId", fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryReport_orderId_fk")
+  resultId Int
+  rel_resultId LaboratoryResult @relation("LaboratoryReport_resultId", fields: [resultId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryReport_resultId_fk")
+  approvedById Int
+  rel_approvedById User @relation("LaboratoryReport_approvedById", fields: [approvedById], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "LaboratoryReport_approvedById_fk")
+  approvedAt DateTime
+  reportText String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "LaboratoryReport_hospitalId_idx")
+  @@index([branchId], map: "LaboratoryReport_branchId_idx")
+  @@index([orderId], map: "LaboratoryReport_orderId_idx")
+  @@index([resultId], map: "LaboratoryReport_resultId_idx")
+  @@index([approvedById], map: "LaboratoryReport_approvedById_idx")
+  @@unique([hospitalId, branchId, orderId], map: "LaboratoryReport_scope_key")
+}
+
+model RadiologyTest {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("RadiologyTest_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyTest_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("RadiologyTest_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyTest_branchId_fk")
+  name String @db.VarChar(150)
+  code String @db.VarChar(150)
+  modality String @db.VarChar(150)
+  price Decimal @db.Decimal(14,2) @default(0)
+  back_RadiologyOrder_testId RadiologyOrder[] @relation("RadiologyOrder_testId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "RadiologyTest_hospitalId_idx")
+  @@index([branchId], map: "RadiologyTest_branchId_idx")
+  @@unique([hospitalId, branchId, code], map: "RadiologyTest_scope_key")
+
+}
+
+model RadiologyOrder {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("RadiologyOrder_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyOrder_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("RadiologyOrder_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyOrder_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("RadiologyOrder_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyOrder_patientId_fk")
+  doctorId Int
+  rel_doctorId Doctor @relation("RadiologyOrder_doctorId", fields: [doctorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyOrder_doctorId_fk")
+  testId Int
+  rel_testId RadiologyTest @relation("RadiologyOrder_testId", fields: [testId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyOrder_testId_fk")
+  invoiceId Int?
+  rel_invoiceId Invoice? @relation("RadiologyOrder_invoiceId", fields: [invoiceId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyOrder_invoiceId_fk")
+  scheduledAt DateTime?
+  status String @db.VarChar(150) @default("ORDERED")
+  back_RadiologyReport_orderId RadiologyReport[] @relation("RadiologyReport_orderId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "RadiologyOrder_hospitalId_idx")
+  @@index([branchId], map: "RadiologyOrder_branchId_idx")
+  @@index([patientId], map: "RadiologyOrder_patientId_idx")
+  @@index([doctorId], map: "RadiologyOrder_doctorId_idx")
+  @@index([testId], map: "RadiologyOrder_testId_idx")
+  @@index([invoiceId], map: "RadiologyOrder_invoiceId_idx")
+
+}
+
+model RadiologyReport {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("RadiologyReport_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyReport_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("RadiologyReport_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyReport_branchId_fk")
+  orderId Int
+  rel_orderId RadiologyOrder @relation("RadiologyReport_orderId", fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyReport_orderId_fk")
+  findings String @db.Text
+  impression String @db.Text
+  enteredById Int
+  rel_enteredById User @relation("RadiologyReport_enteredById", fields: [enteredById], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyReport_enteredById_fk")
+  approvedById Int?
+  rel_approvedById User? @relation("RadiologyReport_approvedById", fields: [approvedById], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "RadiologyReport_approvedById_fk")
+  approvedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "RadiologyReport_hospitalId_idx")
+  @@index([branchId], map: "RadiologyReport_branchId_idx")
+  @@index([orderId], map: "RadiologyReport_orderId_idx")
+  @@index([enteredById], map: "RadiologyReport_enteredById_idx")
+  @@index([approvedById], map: "RadiologyReport_approvedById_idx")
+  @@unique([hospitalId, branchId, orderId], map: "RadiologyReport_scope_key")
+}
+
+model MedicalRecord {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("MedicalRecord_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicalRecord_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("MedicalRecord_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicalRecord_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("MedicalRecord_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicalRecord_patientId_fk")
+  doctorId Int
+  rel_doctorId Doctor @relation("MedicalRecord_doctorId", fields: [doctorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicalRecord_doctorId_fk")
+  title String @db.VarChar(150)
+  content String @db.Text
+  icd10 String? @db.VarChar(150)
+  version Int @default(1)
+  back_MedicalRecordVersion_recordId MedicalRecordVersion[] @relation("MedicalRecordVersion_recordId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "MedicalRecord_hospitalId_idx")
+  @@index([branchId], map: "MedicalRecord_branchId_idx")
+  @@index([patientId], map: "MedicalRecord_patientId_idx")
+  @@index([doctorId], map: "MedicalRecord_doctorId_idx")
+
+}
+
+model MedicalRecordVersion {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("MedicalRecordVersion_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicalRecordVersion_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("MedicalRecordVersion_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicalRecordVersion_branchId_fk")
+  recordId Int
+  rel_recordId MedicalRecord @relation("MedicalRecordVersion_recordId", fields: [recordId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicalRecordVersion_recordId_fk")
+  version Int
+  content String @db.Text
+  authorId Int
+  rel_authorId User @relation("MedicalRecordVersion_authorId", fields: [authorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicalRecordVersion_authorId_fk")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "MedicalRecordVersion_hospitalId_idx")
+  @@index([branchId], map: "MedicalRecordVersion_branchId_idx")
+  @@index([recordId], map: "MedicalRecordVersion_recordId_idx")
+  @@index([authorId], map: "MedicalRecordVersion_authorId_idx")
+  @@unique([hospitalId, branchId, recordId, version], map: "MedicalRecordVersion_scope_key")
+}
+
+model Allergy {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Allergy_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Allergy_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Allergy_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Allergy_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("Allergy_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Allergy_patientId_fk")
+  substance String @db.VarChar(150)
+  reaction String? @db.Text
+  severity String? @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Allergy_hospitalId_idx")
+  @@index([branchId], map: "Allergy_branchId_idx")
+  @@index([patientId], map: "Allergy_patientId_idx")
+}
+
+model Immunization {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Immunization_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Immunization_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Immunization_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Immunization_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("Immunization_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Immunization_patientId_fk")
+  vaccine String @db.VarChar(150)
+  administeredAt DateTime
+  notes String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Immunization_hospitalId_idx")
+  @@index([branchId], map: "Immunization_branchId_idx")
+  @@index([patientId], map: "Immunization_patientId_idx")
+}
+
+model Employee {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Employee_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Employee_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Employee_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Employee_branchId_fk")
+  employeeNo String @db.VarChar(150)
+  name String @db.VarChar(150)
+  departmentId Int?
+  rel_departmentId Department? @relation("Employee_departmentId", fields: [departmentId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Employee_departmentId_fk")
+  designation String @db.VarChar(150)
+  email String? @db.VarChar(150)
+  phone String? @db.VarChar(150)
+  active Boolean @default(true)
+  back_Attendance_employeeId Attendance[] @relation("Attendance_employeeId")
+  back_DutyRoster_employeeId DutyRoster[] @relation("DutyRoster_employeeId")
+  back_Leave_employeeId Leave[] @relation("Leave_employeeId")
+  back_SalaryStructure_employeeId SalaryStructure[] @relation("SalaryStructure_employeeId")
+  back_Payroll_employeeId Payroll[] @relation("Payroll_employeeId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Employee_hospitalId_idx")
+  @@index([branchId], map: "Employee_branchId_idx")
+  @@index([departmentId], map: "Employee_departmentId_idx")
+  @@unique([hospitalId, branchId, employeeNo], map: "Employee_scope_key")
+
+}
+
+model Shift {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Shift_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Shift_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Shift_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Shift_branchId_fk")
+  name String @db.VarChar(150)
+  starts String @db.VarChar(150)
+  ends String @db.VarChar(150)
+  back_DutyRoster_shiftId DutyRoster[] @relation("DutyRoster_shiftId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Shift_hospitalId_idx")
+  @@index([branchId], map: "Shift_branchId_idx")
+  @@unique([hospitalId, branchId, name], map: "Shift_scope_key")
+
+}
+
+model Attendance {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Attendance_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Attendance_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Attendance_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Attendance_branchId_fk")
+  employeeId Int
+  rel_employeeId Employee @relation("Attendance_employeeId", fields: [employeeId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Attendance_employeeId_fk")
+  workDate DateTime
+  checkIn DateTime
+  checkOut DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Attendance_hospitalId_idx")
+  @@index([branchId], map: "Attendance_branchId_idx")
+  @@index([employeeId], map: "Attendance_employeeId_idx")
+  @@unique([hospitalId, branchId, employeeId, workDate], map: "Attendance_scope_key")
+}
+
+model DutyRoster {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("DutyRoster_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DutyRoster_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("DutyRoster_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DutyRoster_branchId_fk")
+  employeeId Int
+  rel_employeeId Employee @relation("DutyRoster_employeeId", fields: [employeeId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DutyRoster_employeeId_fk")
+  shiftId Int
+  rel_shiftId Shift @relation("DutyRoster_shiftId", fields: [shiftId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "DutyRoster_shiftId_fk")
+  dutyDate DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "DutyRoster_hospitalId_idx")
+  @@index([branchId], map: "DutyRoster_branchId_idx")
+  @@index([employeeId], map: "DutyRoster_employeeId_idx")
+  @@index([shiftId], map: "DutyRoster_shiftId_idx")
+  @@unique([hospitalId, branchId, employeeId, dutyDate], map: "DutyRoster_scope_key")
+}
+
+model Leave {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Leave_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Leave_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Leave_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Leave_branchId_fk")
+  employeeId Int
+  rel_employeeId Employee @relation("Leave_employeeId", fields: [employeeId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Leave_employeeId_fk")
+  startAt DateTime
+  endAt DateTime
+  reason String @db.Text
+  status String @db.VarChar(150) @default("PENDING")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Leave_hospitalId_idx")
+  @@index([branchId], map: "Leave_branchId_idx")
+  @@index([employeeId], map: "Leave_employeeId_idx")
+}
+
+model SalaryStructure {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("SalaryStructure_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SalaryStructure_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("SalaryStructure_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SalaryStructure_branchId_fk")
+  employeeId Int
+  rel_employeeId Employee @relation("SalaryStructure_employeeId", fields: [employeeId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SalaryStructure_employeeId_fk")
+  basic Decimal @db.Decimal(14,2)
+  allowances Decimal @db.Decimal(14,2) @default(0)
+  deductions Decimal @db.Decimal(14,2) @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "SalaryStructure_hospitalId_idx")
+  @@index([branchId], map: "SalaryStructure_branchId_idx")
+  @@index([employeeId], map: "SalaryStructure_employeeId_idx")
+  @@unique([hospitalId, branchId, employeeId], map: "SalaryStructure_scope_key")
+}
+
+model Payroll {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Payroll_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Payroll_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Payroll_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Payroll_branchId_fk")
+  employeeId Int
+  rel_employeeId Employee @relation("Payroll_employeeId", fields: [employeeId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Payroll_employeeId_fk")
+  period String @db.VarChar(150)
+  gross Decimal @db.Decimal(14,2)
+  deductions Decimal @db.Decimal(14,2)
+  net Decimal @db.Decimal(14,2)
+  status String @db.VarChar(150) @default("DRAFT")
+  back_SalarySlip_payrollId SalarySlip[] @relation("SalarySlip_payrollId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Payroll_hospitalId_idx")
+  @@index([branchId], map: "Payroll_branchId_idx")
+  @@index([employeeId], map: "Payroll_employeeId_idx")
+  @@unique([hospitalId, branchId, employeeId, period], map: "Payroll_scope_key")
+
+}
+
+model SalarySlip {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("SalarySlip_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SalarySlip_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("SalarySlip_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SalarySlip_branchId_fk")
+  payrollId Int
+  rel_payrollId Payroll @relation("SalarySlip_payrollId", fields: [payrollId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SalarySlip_payrollId_fk")
+  issuedAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "SalarySlip_hospitalId_idx")
+  @@index([branchId], map: "SalarySlip_branchId_idx")
+  @@index([payrollId], map: "SalarySlip_payrollId_idx")
+  @@unique([hospitalId, branchId, payrollId], map: "SalarySlip_scope_key")
+}
+
+model InventoryItem {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("InventoryItem_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InventoryItem_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("InventoryItem_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InventoryItem_branchId_fk")
+  sku String @db.VarChar(150)
+  name String @db.VarChar(150)
+  category String? @db.VarChar(150)
+  reorderLevel Int @default(10)
+  unitCost Decimal @db.Decimal(14,2) @default(0)
+  active Boolean @default(true)
+  back_WarehouseStock_itemId WarehouseStock[] @relation("WarehouseStock_itemId")
+  back_PurchaseRequisition_itemId PurchaseRequisition[] @relation("PurchaseRequisition_itemId")
+  back_PurchaseItem_itemId PurchaseItem[] @relation("PurchaseItem_itemId")
+  back_StockMovement_itemId StockMovement[] @relation("StockMovement_itemId")
+  back_StockTransfer_itemId StockTransfer[] @relation("StockTransfer_itemId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "InventoryItem_hospitalId_idx")
+  @@index([branchId], map: "InventoryItem_branchId_idx")
+  @@unique([hospitalId, branchId, sku], map: "InventoryItem_scope_key")
+
+}
+
+model Warehouse {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Warehouse_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Warehouse_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Warehouse_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Warehouse_branchId_fk")
+  name String @db.VarChar(150)
+  code String @db.VarChar(150)
+  back_WarehouseStock_warehouseId WarehouseStock[] @relation("WarehouseStock_warehouseId")
+  back_GoodsReceipt_warehouseId GoodsReceipt[] @relation("GoodsReceipt_warehouseId")
+  back_StockMovement_warehouseId StockMovement[] @relation("StockMovement_warehouseId")
+  back_StockTransfer_fromWarehouseId StockTransfer[] @relation("StockTransfer_fromWarehouseId")
+  back_StockTransfer_toWarehouseId StockTransfer[] @relation("StockTransfer_toWarehouseId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Warehouse_hospitalId_idx")
+  @@index([branchId], map: "Warehouse_branchId_idx")
+  @@unique([hospitalId, branchId, code], map: "Warehouse_scope_key")
+
+}
+
+model WarehouseStock {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("WarehouseStock_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "WarehouseStock_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("WarehouseStock_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "WarehouseStock_branchId_fk")
+  warehouseId Int
+  rel_warehouseId Warehouse @relation("WarehouseStock_warehouseId", fields: [warehouseId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "WarehouseStock_warehouseId_fk")
+  itemId Int
+  rel_itemId InventoryItem @relation("WarehouseStock_itemId", fields: [itemId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "WarehouseStock_itemId_fk")
+  quantity Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "WarehouseStock_hospitalId_idx")
+  @@index([branchId], map: "WarehouseStock_branchId_idx")
+  @@index([warehouseId], map: "WarehouseStock_warehouseId_idx")
+  @@index([itemId], map: "WarehouseStock_itemId_idx")
+  @@unique([hospitalId, branchId, warehouseId, itemId], map: "WarehouseStock_scope_key")
+}
+
+model PurchaseRequisition {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PurchaseRequisition_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseRequisition_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PurchaseRequisition_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseRequisition_branchId_fk")
+  itemId Int
+  rel_itemId InventoryItem @relation("PurchaseRequisition_itemId", fields: [itemId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseRequisition_itemId_fk")
+  quantity Int
+  reason String? @db.Text
+  status String @db.VarChar(150) @default("DRAFT")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "PurchaseRequisition_hospitalId_idx")
+  @@index([branchId], map: "PurchaseRequisition_branchId_idx")
+  @@index([itemId], map: "PurchaseRequisition_itemId_idx")
+}
+
+model PurchaseOrder {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PurchaseOrder_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseOrder_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PurchaseOrder_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseOrder_branchId_fk")
+  supplierId Int
+  rel_supplierId Supplier @relation("PurchaseOrder_supplierId", fields: [supplierId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseOrder_supplierId_fk")
+  orderNo String @db.VarChar(150)
+  status String @db.VarChar(150) @default("DRAFT")
+  back_PurchaseItem_purchaseId PurchaseItem[] @relation("PurchaseItem_purchaseId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "PurchaseOrder_hospitalId_idx")
+  @@index([branchId], map: "PurchaseOrder_branchId_idx")
+  @@index([supplierId], map: "PurchaseOrder_supplierId_idx")
+  @@unique([hospitalId, branchId, orderNo], map: "PurchaseOrder_scope_key")
+
+}
+
+model PurchaseItem {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PurchaseItem_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseItem_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PurchaseItem_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseItem_branchId_fk")
+  purchaseId Int
+  rel_purchaseId PurchaseOrder @relation("PurchaseItem_purchaseId", fields: [purchaseId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseItem_purchaseId_fk")
+  itemId Int
+  rel_itemId InventoryItem @relation("PurchaseItem_itemId", fields: [itemId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PurchaseItem_itemId_fk")
+  quantity Int
+  unitCost Decimal @db.Decimal(14,2)
+  back_GoodsReceipt_purchaseItemId GoodsReceipt[] @relation("GoodsReceipt_purchaseItemId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "PurchaseItem_hospitalId_idx")
+  @@index([branchId], map: "PurchaseItem_branchId_idx")
+  @@index([purchaseId], map: "PurchaseItem_purchaseId_idx")
+  @@index([itemId], map: "PurchaseItem_itemId_idx")
+
+}
+
+model GoodsReceipt {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("GoodsReceipt_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "GoodsReceipt_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("GoodsReceipt_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "GoodsReceipt_branchId_fk")
+  purchaseItemId Int
+  rel_purchaseItemId PurchaseItem @relation("GoodsReceipt_purchaseItemId", fields: [purchaseItemId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "GoodsReceipt_purchaseItemId_fk")
+  warehouseId Int
+  rel_warehouseId Warehouse @relation("GoodsReceipt_warehouseId", fields: [warehouseId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "GoodsReceipt_warehouseId_fk")
+  quantity Int
+  receivedAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "GoodsReceipt_hospitalId_idx")
+  @@index([branchId], map: "GoodsReceipt_branchId_idx")
+  @@index([purchaseItemId], map: "GoodsReceipt_purchaseItemId_idx")
+  @@index([warehouseId], map: "GoodsReceipt_warehouseId_idx")
+}
+
+model StockMovement {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("StockMovement_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "StockMovement_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("StockMovement_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "StockMovement_branchId_fk")
+  warehouseId Int
+  rel_warehouseId Warehouse @relation("StockMovement_warehouseId", fields: [warehouseId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "StockMovement_warehouseId_fk")
+  itemId Int
+  rel_itemId InventoryItem @relation("StockMovement_itemId", fields: [itemId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "StockMovement_itemId_fk")
+  direction String @db.VarChar(150)
+  quantity Int
+  reason String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "StockMovement_hospitalId_idx")
+  @@index([branchId], map: "StockMovement_branchId_idx")
+  @@index([warehouseId], map: "StockMovement_warehouseId_idx")
+  @@index([itemId], map: "StockMovement_itemId_idx")
+}
+
+model StockTransfer {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("StockTransfer_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "StockTransfer_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("StockTransfer_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "StockTransfer_branchId_fk")
+  itemId Int
+  rel_itemId InventoryItem @relation("StockTransfer_itemId", fields: [itemId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "StockTransfer_itemId_fk")
+  fromWarehouseId Int
+  rel_fromWarehouseId Warehouse @relation("StockTransfer_fromWarehouseId", fields: [fromWarehouseId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "StockTransfer_fromWarehouseId_fk")
+  toWarehouseId Int
+  rel_toWarehouseId Warehouse @relation("StockTransfer_toWarehouseId", fields: [toWarehouseId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "StockTransfer_toWarehouseId_fk")
+  quantity Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "StockTransfer_hospitalId_idx")
+  @@index([branchId], map: "StockTransfer_branchId_idx")
+  @@index([itemId], map: "StockTransfer_itemId_idx")
+  @@index([fromWarehouseId], map: "StockTransfer_fromWarehouseId_idx")
+  @@index([toWarehouseId], map: "StockTransfer_toWarehouseId_idx")
+}
+
+model Asset {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Asset_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Asset_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Asset_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Asset_branchId_fk")
+  assetCode String @db.VarChar(150)
+  name String @db.VarChar(150)
+  departmentId Int?
+  rel_departmentId Department? @relation("Asset_departmentId", fields: [departmentId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Asset_departmentId_fk")
+  status String @db.VarChar(150) @default("ACTIVE")
+  back_AssetMaintenance_assetId AssetMaintenance[] @relation("AssetMaintenance_assetId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Asset_hospitalId_idx")
+  @@index([branchId], map: "Asset_branchId_idx")
+  @@index([departmentId], map: "Asset_departmentId_idx")
+  @@unique([hospitalId, branchId, assetCode], map: "Asset_scope_key")
+
+}
+
+model AssetMaintenance {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("AssetMaintenance_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "AssetMaintenance_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("AssetMaintenance_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "AssetMaintenance_branchId_fk")
+  assetId Int
+  rel_assetId Asset @relation("AssetMaintenance_assetId", fields: [assetId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "AssetMaintenance_assetId_fk")
+  scheduledAt DateTime
+  notes String? @db.Text
+  status String @db.VarChar(150) @default("PLANNED")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "AssetMaintenance_hospitalId_idx")
+  @@index([branchId], map: "AssetMaintenance_branchId_idx")
+  @@index([assetId], map: "AssetMaintenance_assetId_idx")
+}
+
+model TPA {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("TPA_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "TPA_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("TPA_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "TPA_branchId_fk")
+  name String @db.VarChar(150)
+  phone String? @db.VarChar(150)
+  email String? @db.VarChar(150)
+  back_InsuranceClaim_tpaId InsuranceClaim[] @relation("InsuranceClaim_tpaId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "TPA_hospitalId_idx")
+  @@index([branchId], map: "TPA_branchId_idx")
+  @@unique([hospitalId, branchId, name], map: "TPA_scope_key")
+
+}
+
+model InsuranceClaim {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("InsuranceClaim_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InsuranceClaim_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("InsuranceClaim_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InsuranceClaim_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("InsuranceClaim_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InsuranceClaim_patientId_fk")
+  invoiceId Int
+  rel_invoiceId Invoice @relation("InsuranceClaim_invoiceId", fields: [invoiceId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InsuranceClaim_invoiceId_fk")
+  tpaId Int
+  rel_tpaId TPA @relation("InsuranceClaim_tpaId", fields: [tpaId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "InsuranceClaim_tpaId_fk")
+  claimNo String @db.VarChar(150)
+  amount Decimal @db.Decimal(14,2)
+  status String @db.VarChar(150) @default("DRAFT")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "InsuranceClaim_hospitalId_idx")
+  @@index([branchId], map: "InsuranceClaim_branchId_idx")
+  @@index([patientId], map: "InsuranceClaim_patientId_idx")
+  @@index([invoiceId], map: "InsuranceClaim_invoiceId_idx")
+  @@index([tpaId], map: "InsuranceClaim_tpaId_idx")
+  @@unique([hospitalId, branchId, claimNo], map: "InsuranceClaim_scope_key")
+}
+
+model JournalEntry {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("JournalEntry_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "JournalEntry_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("JournalEntry_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "JournalEntry_branchId_fk")
+  reference String @db.VarChar(150)
+  description String @db.Text
+  debitAccount String @db.VarChar(150)
+  creditAccount String @db.VarChar(150)
+  amount Decimal @db.Decimal(14,2)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "JournalEntry_hospitalId_idx")
+  @@index([branchId], map: "JournalEntry_branchId_idx")
+  @@unique([hospitalId, branchId, reference], map: "JournalEntry_scope_key")
+}
+
+model EmergencyVisit {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("EmergencyVisit_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "EmergencyVisit_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("EmergencyVisit_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "EmergencyVisit_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("EmergencyVisit_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "EmergencyVisit_patientId_fk")
+  doctorId Int?
+  rel_doctorId Doctor? @relation("EmergencyVisit_doctorId", fields: [doctorId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "EmergencyVisit_doctorId_fk")
+  triage String @db.VarChar(150)
+  complaint String @db.Text
+  status String @db.VarChar(150) @default("OPEN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "EmergencyVisit_hospitalId_idx")
+  @@index([branchId], map: "EmergencyVisit_branchId_idx")
+  @@index([patientId], map: "EmergencyVisit_patientId_idx")
+  @@index([doctorId], map: "EmergencyVisit_doctorId_idx")
+}
+
+model OperationTheatre {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("OperationTheatre_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OperationTheatre_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("OperationTheatre_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "OperationTheatre_branchId_fk")
+  name String @db.VarChar(150)
+  code String @db.VarChar(150)
+  active Boolean @default(true)
+  back_Surgery_theatreId Surgery[] @relation("Surgery_theatreId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "OperationTheatre_hospitalId_idx")
+  @@index([branchId], map: "OperationTheatre_branchId_idx")
+  @@unique([hospitalId, branchId, code], map: "OperationTheatre_scope_key")
+
+}
+
+model Surgery {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Surgery_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Surgery_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Surgery_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Surgery_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("Surgery_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Surgery_patientId_fk")
+  theatreId Int
+  rel_theatreId OperationTheatre @relation("Surgery_theatreId", fields: [theatreId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Surgery_theatreId_fk")
+  surgeonId Int
+  rel_surgeonId Doctor @relation("Surgery_surgeonId", fields: [surgeonId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Surgery_surgeonId_fk")
+  startAt DateTime
+  endAt DateTime
+  procedure String @db.VarChar(150)
+  status String @db.VarChar(150) @default("PLANNED")
+  back_SurgicalConsent_surgeryId SurgicalConsent[] @relation("SurgicalConsent_surgeryId")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Surgery_hospitalId_idx")
+  @@index([branchId], map: "Surgery_branchId_idx")
+  @@index([patientId], map: "Surgery_patientId_idx")
+  @@index([theatreId], map: "Surgery_theatreId_idx")
+  @@index([surgeonId], map: "Surgery_surgeonId_idx")
+
+}
+
+model SurgicalConsent {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("SurgicalConsent_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SurgicalConsent_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("SurgicalConsent_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SurgicalConsent_branchId_fk")
+  surgeryId Int
+  rel_surgeryId Surgery @relation("SurgicalConsent_surgeryId", fields: [surgeryId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SurgicalConsent_surgeryId_fk")
+  patientConsentId Int
+  rel_patientConsentId PatientConsent @relation("SurgicalConsent_patientConsentId", fields: [patientConsentId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SurgicalConsent_patientConsentId_fk")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "SurgicalConsent_hospitalId_idx")
+  @@index([branchId], map: "SurgicalConsent_branchId_idx")
+  @@index([surgeryId], map: "SurgicalConsent_surgeryId_idx")
+  @@index([patientConsentId], map: "SurgicalConsent_patientConsentId_idx")
+}
+
+model Ambulance {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("Ambulance_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Ambulance_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("Ambulance_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Ambulance_branchId_fk")
+  registrationNo String @db.VarChar(150)
+  driverName String? @db.VarChar(150)
+  phone String? @db.VarChar(150)
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "Ambulance_hospitalId_idx")
+  @@index([branchId], map: "Ambulance_branchId_idx")
+  @@unique([hospitalId, branchId, registrationNo], map: "Ambulance_scope_key")
+}
+
+model BloodBank {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("BloodBank_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "BloodBank_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("BloodBank_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "BloodBank_branchId_fk")
+  bloodGroup String @db.VarChar(150)
+  unitCode String @db.VarChar(150)
+  expiryDate DateTime
+  status String @db.VarChar(150) @default("QUARANTINED")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "BloodBank_hospitalId_idx")
+  @@index([branchId], map: "BloodBank_branchId_idx")
+  @@unique([hospitalId, branchId, unitCode], map: "BloodBank_scope_key")
+}
+
+model PatientFeedback {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PatientFeedback_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientFeedback_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("PatientFeedback_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientFeedback_branchId_fk")
+  patientId Int
+  rel_patientId Patient @relation("PatientFeedback_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientFeedback_patientId_fk")
+  rating Int
+  comment String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "PatientFeedback_hospitalId_idx")
+  @@index([branchId], map: "PatientFeedback_branchId_idx")
+  @@index([patientId], map: "PatientFeedback_patientId_idx")
+}
+
+model MedicineMovement {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("MedicineMovement_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicineMovement_hospitalId_fk")
+  branchId Int
+  rel_branchId Branch @relation("MedicineMovement_branchId", fields: [branchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicineMovement_branchId_fk")
+  batchId Int
+  rel_batchId MedicineBatch @relation("MedicineMovement_batchId", fields: [batchId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "MedicineMovement_batchId_fk")
+  direction String @db.VarChar(150)
+  quantity Int
+  reason String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "MedicineMovement_hospitalId_idx")
+  @@index([branchId], map: "MedicineMovement_branchId_idx")
+  @@index([batchId], map: "MedicineMovement_batchId_idx")
+}
+
+
+model SubscriptionPlan {
+  back_Subscription_planId Subscription[] @relation("Subscription_planId")
+  back_SubscriptionPayment_planId SubscriptionPayment[] @relation("SubscriptionPayment_planId")
+  id Int @id @default(autoincrement())
+  code String @db.VarChar(150) @unique(map: "SubscriptionPlan_code_key")
+  name String @db.VarChar(150)
+  monthlyPaise Int
+  annualPaise Int
+  modules String @db.Text
+  userLimit Int
+  branchLimit Int
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Subscription {
+  id Int @id @default(autoincrement())
+  hospitalId Int @unique(map: "Subscription_hospitalId_key")
+  rel_hospitalId Hospital @relation("Subscription_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Subscription_hospitalId_fk")
+  planId Int
+  rel_planId SubscriptionPlan @relation("Subscription_planId", fields: [planId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "Subscription_planId_fk")
+  period String @db.VarChar(150)
+  status String @db.VarChar(150)
+  expiresAt DateTime
+  startedAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([planId], map: "Subscription_planId_idx")
+}
+
+model SubscriptionPayment {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("SubscriptionPayment_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SubscriptionPayment_hospitalId_fk")
+  planId Int
+  rel_planId SubscriptionPlan @relation("SubscriptionPayment_planId", fields: [planId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SubscriptionPayment_planId_fk")
+  period String @db.VarChar(150)
+  amountPaise Int
+  receipt String @db.VarChar(150) @unique(map: "SubscriptionPayment_receipt_key")
+  orderId String? @db.VarChar(150) @unique(map: "SubscriptionPayment_orderId_key")
+  providerPaymentId String? @db.VarChar(150) @unique(map: "SubscriptionPayment_providerPaymentId_key")
+  status String @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "SubscriptionPayment_hospitalId_idx")
+  @@index([planId], map: "SubscriptionPayment_planId_idx")
+}
+
+model PaymentWebhook {
+  id Int @id @default(autoincrement())
+  eventId String @db.VarChar(150) @unique(map: "PaymentWebhook_eventId_key")
+  orderId String @db.VarChar(150)
+  eventType String @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PatientAccount {
+  back_PatientSession_accountId PatientSession[] @relation("PatientSession_accountId")
+  back_PortalAccessLog_accountId PortalAccessLog[] @relation("PortalAccessLog_accountId")
+  id Int @id @default(autoincrement())
+  patientId Int @unique(map: "PatientAccount_patientId_key")
+  rel_patientId Patient @relation("PatientAccount_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientAccount_patientId_fk")
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PatientAccount_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientAccount_hospitalId_fk")
+  email String @db.VarChar(150) @unique(map: "PatientAccount_email_key")
+  passwordHash String @db.VarChar(150)
+  active Boolean @default(true)
+  mustChange Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "PatientAccount_hospitalId_idx")
+}
+
+model PatientSession {
+  id Int @id @default(autoincrement())
+  accountId Int
+  rel_accountId PatientAccount @relation("PatientSession_accountId", fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PatientSession_accountId_fk")
+  tokenHash String @db.VarChar(150) @unique(map: "PatientSession_tokenHash_key")
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([accountId], map: "PatientSession_accountId_idx")
+}
+
+model PortalAccessLog {
+  id Int @id @default(autoincrement())
+  accountId Int
+  rel_accountId PatientAccount @relation("PortalAccessLog_accountId", fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PortalAccessLog_accountId_fk")
+  action String @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([accountId], map: "PortalAccessLog_accountId_idx")
+}
+
+model PortalRelease {
+  id Int @id @default(autoincrement())
+  patientId Int
+  rel_patientId Patient @relation("PortalRelease_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PortalRelease_patientId_fk")
+  hospitalId Int
+  rel_hospitalId Hospital @relation("PortalRelease_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "PortalRelease_hospitalId_fk")
+  kind String @db.VarChar(150)
+  recordId Int
+  @@unique([patientId, kind, recordId], map: "PortalRelease_scope_key")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([patientId], map: "PortalRelease_patientId_idx")
+  @@index([hospitalId], map: "PortalRelease_hospitalId_idx")
+}
+
+model CommunicationConsent {
+  id Int @id @default(autoincrement())
+  patientId Int @unique(map: "CommunicationConsent_patientId_key")
+  rel_patientId Patient @relation("CommunicationConsent_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "CommunicationConsent_patientId_fk")
+  hospitalId Int
+  rel_hospitalId Hospital @relation("CommunicationConsent_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "CommunicationConsent_hospitalId_fk")
+  emailAllowed Boolean @default(false)
+  whatsappAllowed Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "CommunicationConsent_hospitalId_idx")
+}
+
+model ScheduledMessage {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("ScheduledMessage_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ScheduledMessage_hospitalId_fk")
+  patientId Int
+  rel_patientId Patient @relation("ScheduledMessage_patientId", fields: [patientId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "ScheduledMessage_patientId_fk")
+  channel String @db.VarChar(150)
+  kind String @db.VarChar(150)
+  status String @db.VarChar(150)
+  scheduledAt DateTime
+  attempts Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "ScheduledMessage_hospitalId_idx")
+  @@index([patientId], map: "ScheduledMessage_patientId_idx")
+}
+
+model SupportTicket {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("SupportTicket_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "SupportTicket_hospitalId_fk")
+  subject String @db.VarChar(150)
+  message String @db.Text
+  status String @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "SupportTicket_hospitalId_idx")
+}
+
+model AIUsageLog {
+  id Int @id @default(autoincrement())
+  hospitalId Int
+  rel_hospitalId Hospital @relation("AIUsageLog_hospitalId", fields: [hospitalId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "AIUsageLog_hospitalId_fk")
+  userId Int
+  rel_userId User @relation("AIUsageLog_userId", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "AIUsageLog_userId_fk")
+  kind String @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([hospitalId], map: "AIUsageLog_hospitalId_idx")
+  @@index([userId], map: "AIUsageLog_userId_idx")
+}
+
+model LoginThrottle {
+  id Int @id @default(autoincrement())
+  keyHash String @db.VarChar(150) @unique(map: "LoginThrottle_keyHash_key")
+  attempts Int @default(0)
+  windowEnd DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Announcement {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(150)
+  body String @db.Text
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FAQ {
+  id Int @id @default(autoincrement())
+  question String @db.VarChar(150)
+  answer String @db.Text
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BackupLog {
+  id Int @id @default(autoincrement())
+  filename String @db.VarChar(150) @unique(map: "BackupLog_filename_key")
+  status String @db.VarChar(150)
+  sha256 String? @db.VarChar(150)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,71 @@
+/* Public marketing backgrounds only. Override photo variables with licensed local paths if desired. */
+.public-site {
+  --photo-lobby: url('https://images.pexels.com/photos/11660582/pexels-photo-11660582.jpeg?auto=compress&cs=tinysrgb&w=1920');
+  --photo-tech: url('https://images.pexels.com/photos/9574502/pexels-photo-9574502.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  --photo-team: url('https://images.pexels.com/photos/6129507/pexels-photo-6129507.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  --photo-care: url('https://images.pexels.com/photos/7800551/pexels-photo-7800551.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  --photo-corridor: url('https://images.pexels.com/photos/6234630/pexels-photo-6234630.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  --photo-interior: url('https://images.pexels.com/photos/21073473/pexels-photo-21073473.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  --photo-ward: url('https://images.pexels.com/photos/11660581/pexels-photo-11660581.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  --photo-research: url('https://images.pexels.com/photos/5452228/pexels-photo-5452228.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  --photo-fallback: url('/images/hospital-hero-fallback.svg');
+  --overlay-dark: linear-gradient(110deg,rgba(5,29,40,.91),rgba(9,62,67,.72));
+  --overlay-light: linear-gradient(110deg,rgba(242,250,248,.91),rgba(232,245,241,.70));
+}
+.public-site .hospital-home .hospital-hero {background-image:linear-gradient(90deg,rgba(5,28,37,.97),rgba(7,37,46,.83) 42%,rgba(10,39,45,.24)),var(--photo-lobby),var(--photo-fallback);background-position:center,center,center}
+.public-site .hospital-home .capability-strip,
+.public-site .hospital-home > .section,
+.public-site .hospital-home > .cta,
+.public-site .public-band,
+.public-site .public-page-hero,
+.public-site .footer,
+.public-site .login-art {background-image:var(--section-overlay,var(--overlay-light)),var(--section-photo,var(--photo-lobby)),var(--photo-fallback);background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#e6f2ee}
+.public-site .hospital-home > .section {max-width:none;margin:0;padding:clamp(64px,7vw,110px) max(6vw,24px);}
+.public-site .hospital-home .capability-strip{--section-photo:var(--photo-interior)}
+.public-site .hospital-home .hospital-showcase{--section-photo:var(--photo-tech);--section-overlay:var(--overlay-dark);color:white;}
+.public-site .hospital-showcase .hospital-showcase-copy p,.public-site .hospital-showcase .hospital-showcase-list{color:#e0f2ef}
+.public-site .hospital-showcase .eyebrow,.public-site .hospital-showcase .teal,.public-site .hospital-showcase .hospital-text-link,.public-site .hospital-showcase .hospital-showcase-list svg{color:#a6eddb}
+.public-site .hospital-home .features-section{--section-photo:var(--photo-care)}
+.public-site .hospital-home .workflow-section{--section-photo:var(--photo-ward);--section-overlay:var(--overlay-dark)}
+.public-site .hospital-home .workflow-card{background:rgba(9,48,53,.88);border:1px solid #b0e0d03b;box-shadow:0 20px 60px #031d2940;max-width:1380px;margin:auto;backdrop-filter:blur(8px)}
+.public-site .hospital-home .pricing-section{--section-photo:var(--photo-corridor)}
+.public-site .hospital-home .testimonials-section{--section-photo:var(--photo-team);--section-overlay:var(--overlay-dark);color:#fff}
+.public-site .hospital-home .testimonials-section .eyebrow{color:#a6eddb}
+.public-site .hospital-home .testimonials-section .feature-card{color:#173740}
+.public-site .hospital-home .faq-section{--section-photo:var(--photo-research)}
+.public-site .hospital-home .faq-section>div:last-child{background:#fffffff2;border:1px solid #dce9e5;border-radius:18px;padding:12px 25px}
+.public-site .hospital-home > .cta{--section-photo:var(--photo-interior);--section-overlay:var(--overlay-dark);margin:0;border-radius:0;padding:clamp(52px,7vw,95px) max(6vw,24px)}
+.public-site .hospital-home .feature-grid{max-width:1380px;margin-inline:auto}
+.public-site .hospital-home .feature-card,.public-site .public-content .feature-card{background:#fffffff5;color:#15343e;box-shadow:0 12px 35px #082b3510;border:1px solid #ffffffb0}
+.public-site .public-page-hero{--section-overlay:var(--overlay-dark);color:white;padding:clamp(75px,10vw,145px) max(6vw,24px);min-height:390px;display:flex;align-items:center}
+.public-site .public-page-inner{max-width:1380px;width:100%;margin:auto}
+.public-site .public-page-hero h1{font-size:clamp(40px,5.5vw,76px);line-height:1.06;letter-spacing:-.05em;margin:18px 0;max-width:900px;color:#fff}
+.public-site .public-page-hero .eyebrow{color:#a6eddb}
+.public-site .public-page-hero .page-copy{font-size:clamp(16px,1.5vw,20px);color:#e1f1ef;max-width:790px;white-space:pre-wrap;overflow-wrap:anywhere}
+.public-site .public-page-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.public-site .public-page-actions .btn{display:inline-flex;align-items:center;gap:9px;min-height:49px;background:#a6eddb;color:#102d36;border:1px solid #a6eddb}
+.public-site .public-page-actions .btn.secondary{background:transparent;color:#fff;border-color:#ffffff99}
+.public-site .public-band{padding:clamp(60px,6vw,95px) max(6vw,24px);color:#15343e;--section-photo:var(--photo-care)}
+.public-site .public-band h2{font-size:clamp(30px,3.6vw,49px);line-height:1.15;letter-spacing:-.04em;margin:10px 0 16px}
+.public-site .public-band .public-description{max-width:780px;font-size:16px;line-height:1.8;color:#365963;margin:0 0 30px}
+.public-site .public-band .feature-grid{margin-top:28px}
+.public-site .public-band .feature-card .section-card-icon{width:50px;height:50px;display:grid;place-items:center;color:#087e72;background:#e2f5ef;border-radius:14px;margin-bottom:12px}
+.public-site .public-band .feature-card p{font-size:15px;line-height:1.7;margin-bottom:0}
+.public-site .public-band.band-dark{--section-overlay:var(--overlay-dark);--section-photo:var(--photo-tech);color:#fff}
+.public-site .public-band.band-dark .eyebrow{color:#a6eddb}
+.public-site .public-band.band-dark .public-description{color:#deefed}
+.public-site .public-band.band-form{--section-photo:var(--photo-corridor)}
+.public-site .public-band.band-form .form{background:#fff;border-radius:20px;box-shadow:0 18px 60px #092f3515;padding:clamp(20px,3vw,38px);width:100%;max-width:640px;margin:0}
+.public-site .public-band.band-legal{--section-photo:var(--photo-interior)}
+.public-site .public-legal-copy{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:clamp(20px,4vw,44px);border-radius:20px;line-height:1.85;max-width:960px}
+.public-site .public-page-hero[data-page='about']{--section-photo:var(--photo-team)}
+.public-site .public-page-hero[data-page='features']{--section-photo:var(--photo-tech)}
+.public-site .public-page-hero[data-page='solutions'],.public-site .public-page-hero[data-page='hospital-management-software']{--section-photo:var(--photo-ward)}
+.public-site .public-page-hero[data-page='clinic-management-software']{--section-photo:var(--photo-care)}
+.public-site .public-page-hero[data-page='pricing']{--section-photo:var(--photo-corridor)}
+.public-site .public-page-hero[data-page='contact'],.public-site .public-page-hero[data-page='book-demo']{--section-photo:var(--photo-interior)}
+.public-site .footer{--section-photo:var(--photo-corridor);--section-overlay:linear-gradient(100deg,#071e2af5,#10353bf2);color:#d2e6e4;border:0;padding:48px max(6vw,24px)}
+.public-site .footer .brand,.public-site .footer-links b{color:#fff}.public-site .footer .teal,.public-site .footer-links a:hover{color:#a6eddb}
+.public-site .login-art{--section-photo:var(--photo-team);--section-overlay:var(--overlay-dark)}
+.public-site .public-band a:focus-visible,.public-site .public-page-hero a:focus-visible{outline:3px solid #23b89b;outline-offset:4px}
+@media(max-width:700px){.public-site .hospital-home .hospital-hero{background-image:linear-gradient(180deg,rgba(5,28,37,.93),rgba(7,37,46,.78)),var(--photo-lobby),var(--photo-fallback)}.public-site .hospital-home > .section,.public-site .public-band{padding:48px 20px}.public-site .public-page-hero{padding:65px 22px;min-height:300px}.public-site .hospital-home > .cta{padding:48px 22px}.public-site .hospital-home .faq-section>div:last-child{padding:12px 16px}.public-site .footer{padding:35px 22px}}

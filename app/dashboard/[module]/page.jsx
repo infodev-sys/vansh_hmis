@@ -1,0 +1,2 @@
+import {notFound,redirect} from 'next/navigation';import {session} from '../../../lib/auth.js';import {modelFor,can} from '../../../lib/modules.js';import ModuleTable from '../../../components/ModuleTable.jsx';
+export default async function Page({params}){const {module}=await params;const model=modelFor(module);const user=await session();if(!user)redirect('/login');if(!model||!can(user,model))notFound();return <ModuleTable model={model} user={user}/>}

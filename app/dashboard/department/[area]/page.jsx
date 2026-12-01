@@ -1,0 +1,2 @@
+import {notFound,redirect} from 'next/navigation';import {session} from '../../../../lib/auth.js';import {can} from '../../../../lib/modules.js';import {departmentPaths,advancedGroups} from '../../../../lib/phase2-policy.js';import Department from '../../../../components/Department.jsx';
+export default async function Page({params}){const {area}=await params;const u=await session();if(!u)redirect('/login');const group=departmentPaths[area];if(!group||!advancedGroups[group].some(m=>can(u,m)))notFound();return <Department area={area} group={group} user={u}/>}
