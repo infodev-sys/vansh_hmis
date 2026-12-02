@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {isAllowedRequestOrigin as allowed} from '../lib/request-origin.js';
+const publicUrl='https://hms.vanshmarketplace.com';
+const env={APP_URL:publicUrl,NODE_ENV:'production'};
+const req=(origin,extra={},url='http://127.0.0.1:3000/api/auth/login')=>({url,headers:new Headers({...extra,...(origin===null?{}:{origin})})});
+test('public HTTPS origin works behind internal HTTP proxy',()=>assert.equal(allowed(req(publicUrl),env),true));
+test('configured URL tolerates trailing slash and whitespace',()=>assert.equal(allowed(req(publicUrl),{...env,APP_URL:` ${publicUrl}/ `}),true));
+test('foreign, opaque, malformed and internal origins are blocked in production',()=>{for(const o of ['https://evil.example','null','https://hms.vanshmarketplace.com.evil.example',publicUrl+'/login','http://127.0.0.1:3000','http://hms.vanshmarketplace.com'])assert.equal(allowed(req(o),env),false,o);});
+test('untrusted forwarded headers cannot authorize another origin',()=>assert.equal(allowed(req('https://evil.example',{'x-forwarded-host':'evil.example','x-forwarded-proto':'https'}),env),false));
+test('invalid deployment configuration does not allow browser writes',()=>{for(const APP_URL of ['not-a-url',publicUrl+'/login','https://user@hms.vanshmarketplace.com'])assert.equal(allowed(req(publicUrl),{...env,APP_URL}),false);});
+test('local development remains usable with request URL',()=>assert.equal(allowed(req('http://127.0.0.1:3000'),{APP_URL:'http://localhost:3000',NODE_ENV:'development'}),true));
+test('non-browser clients remain compatible; absent origin cross-site browser requests rejected',()=>{assert.equal(allowed(req(null),env),true);assert.equal(allowed(req(null,{'sec-fetch-site':'same-origin'}),env),true);assert.equal(allowed(req(null,{'sec-fetch-site':'cross-site'}),env),false);assert.equal(allowed(req(null,{'sec-fetch-site':'same-site'}),env),false);});
+test('both write endpoints use shared origin validation',()=>{for(const p of ['app/api/[...path]/route.js','app/api/patient-reports/lookup/route.js'])assert.match(readFileSync(p,'utf8'),/!isAllowedRequestOrigin\(req\)/);});

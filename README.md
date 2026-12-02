@@ -32,3 +32,10 @@ Framework Next.js, Node.js 22.x, npm, project root. Build command `npm run build
 - `docs/history/`: historical documents from earlier versions; old Prisma commands in these files are obsolete.
 
 See MYSQL2-UPDATE.md for verification and limitations.
+
+## V4.1.3 origin validation update
+
+See `ORIGIN-FIX-V4.1.3.md` for the required production APP_URL and origin-validation changes.
+
+### V4.1.4 hospital selection
+See [HOSPITAL-SELECTION-V4.1.4.md](HOSPITAL-SELECTION-V4.1.4.md) for explicit hospital ID selection and diagnostics.

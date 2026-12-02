@@ -1,3 +1,4 @@
+import {isAllowedRequestOrigin} from '../../../lib/request-origin.js';
 import {inspectStaffAccess,staffErrorCode} from '../../../lib/staff-access.js';
 import {installationHospital} from '../../../lib/single-hospital.js';
 import {phase3Action,throttle} from '../../../lib/phase3-service.js';
@@ -17,7 +18,7 @@ import { list,mutate,delegate,audit,sanitized,admissionAction } from '../../../l
 import { exportRows } from '../../../lib/export.js';
 export const runtime='nodejs'; export const dynamic='force-dynamic';
 const json=(v,status=200)=>NextResponse.json(v,{status,headers:{'Cache-Control':'no-store'}});
-async function handle(req,ctx){try{const {path}=await ctx.params;const [area,action,sub]=path;const method=req.method;const params=new URL(req.url).searchParams;const write=method!=='GET';if(area==='saas'&&action==='razorpay-webhook')fail(410,'Subscription payments disabled in single-hospital edition');if(write){const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin&&origin!==process.env.APP_URL)fail(403,'Invalid request origin');}const input=write&&method!=='DELETE'?await req.json():{};
+async function handle(req,ctx){try{const {path}=await ctx.params;const [area,action,sub]=path;const method=req.method;const params=new URL(req.url).searchParams;const write=method!=='GET';if(area==='saas'&&action==='razorpay-webhook')fail(410,'Subscription payments disabled in single-hospital edition');if(write&&!isAllowedRequestOrigin(req))fail(403,'Invalid request origin');const input=write&&method!=='DELETE'?await req.json():{};
 if(area==='saas')return json(await phase3Action(action,sub,method,input));
 if(area==='auth'){
  if(action==='login'&&method==='POST'){const {email,password}=z.object({email:z.string().email(),password:z.string().min(1).max(128)}).parse(input);await throttle('staff:'+email.toLowerCase());const user=await db.user.findUnique({where:{email:email.toLowerCase()}});if(!user?.active||!await bcrypt.compare(password,user.passwordHash))fail(401,'Invalid email or password');let access;try{access=await inspectStaffAccess(db,user.id);}catch(e){const code=staffErrorCode(e);console.error('[hmis-auth] login lookup failed:',code);fail(503,'Account validation unavailable ('+code+'). Contact administrator.');}if(!access.user){console.warn('[hmis-auth] login rejected:',access.code);fail(403,'Account not enabled ('+access.code+'). Contact administrator.');}if(access.sessionVersion!==user.sessionVersion)fail(409,'Account changed. Please sign in again.');const u=access.user;await audit(db,u,'User','LOGIN',u.id);await issue({id:u.id,sessionVersion:access.sessionVersion});return json({user:u});}
