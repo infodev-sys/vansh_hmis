@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {optionalFaqs} from '../lib/public-faq.js';
 const read=p=>readFileSync(p,'utf8');
 test('public pages and demo seeder no longer depend on subscription plans',()=>{
- for(const p of ['app/(site)/page.jsx','app/(site)/[slug]/page.jsx','app/(site)/sales/page.jsx','app/(site)/sales/[segment]/page.jsx','components/SalesLanding.jsx','prisma/seed-phase3.js']) assert.doesNotMatch(read(p),/subscriptionPlan|monthlyPaise|annualPaise/);
+ for(const p of ['app/(site)/page.jsx','app/(site)/[slug]/page.jsx','app/(site)/sales/page.jsx','app/(site)/sales/[segment]/page.jsx','components/SalesLanding.jsx','database/seed-phase3.js']) assert.doesNotMatch(read(p),/subscriptionPlan|monthlyPaise|annualPaise/);
  for(const p of ['app/(site)/page.jsx','app/(site)/[slug]/page.jsx','components/SalesLanding.jsx']) assert.match(read(p),/Tailored quotation/);
 });
 test('FAQ reads real database content and only missing optional table is tolerated',async()=>{

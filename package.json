@@ -1,25 +1,25 @@
 {
   "name": "vansh-hmis",
-  "version": "4.0.0",
+  "version": "4.1.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/hostinger-compat.cjs && next build && node scripts/hostinger-compat.cjs --after-build",
     "start": "next start",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate deploy",
-    "db:seed": "node prisma/seed.js",
+    "db:seed": "node database/seed.js",
     "test": "node --test tests/*.test.js",
     "worker:email": "node scripts/message-worker.js",
     "backup": "node scripts/backup.js",
-    "db:single-hospital": "node scripts/single-hospital-setup.js"
+    "db:single-hospital": "node scripts/single-hospital-setup.js",
+    "db:check": "node scripts/check-database.js",
+    "hostinger:compat": "node scripts/hostinger-compat.cjs",
+    "db:check-login": "node scripts/check-login.js"
   },
   "dependencies": {
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "@prisma/client": "6.19.0",
     "bcryptjs": "^3.0.2",
     "jose": "^6.0.0",
     "zod": "^3.25.0",
@@ -32,10 +32,11 @@
     "dotenv": "^16.4.7",
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.6.0",
-    "nodemailer": "^7.0.0"
+    "nodemailer": "^7.0.0",
+    "mysql2": "^3.15.0",
+    "decimal.js": "^10.6.0"
   },
   "devDependencies": {
-    "prisma": "6.19.0",
     "tailwindcss": "^3.4.17",
     "postcss": "^8.5.0",
     "autoprefixer": "^10.4.20"
