@@ -4,10 +4,10 @@ This update extends the actual V3.3 Next.js source. It does not change the MySQL
 
 ## Design changes
 - Shared staff shell: navy sidebar, clearer active state, distinct department icons, correct breadcrumbs for department and SaaS pages, refined search, notification/profile menus, light/dark themes, responsive navigation.
-- Command center: two-column gradient welcome area and permitted live snapshot; color-coded KPI cards; real registration-period total, existing Recharts registration chart and improved bed capacity visualization; recent registrations and shortcut tiles. No invented growth percentages or chart statistics.
+- Dashboard: two-column gradient welcome area and permitted live snapshot; color-coded KPI cards; real registration-period total, existing Recharts registration chart and improved bed capacity visualization; recent registrations and shortcut tiles. No invented growth percentages or chart statistics.
 - Record directories: shared header and real API result count/page count, access label, refined search/export toolbar, alternating table rows, status indicators, and slide-out form styling. Applies to all existing generic Phase 1 and Phase 2 record routes (including billing, hospital management and CMS directories).
 - Department dashboards: distinct icons and accent colors for pharmacy, lab, radiology, EMR, HR, inventory, accounts and emergency/OT. Existing action handlers and role filters remain intact.
-- SaaS command center: new tab, metric, plan, form, chart-panel and table styling.
+- SaaS Dashboard: new tab, metric, plan, form, chart-panel and table styling.
 - My account: profile and password cards. Patient portal: authenticated dashboard, metrics, record lists and communication preferences styling; sign-in screens retained from V3.3.
 - Shared styles: `components/enterprise-dashboard.css` is imported by `app/dashboard/layout.jsx`; authenticated patient portal styles are appended to `components/auth-frame.css`. All styling is scoped to avoid changing public pages.
 
