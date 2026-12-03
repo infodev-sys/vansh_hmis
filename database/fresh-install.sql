@@ -558,6 +558,12 @@ CREATE TABLE `DemoRequest` (
   `status` VARCHAR(150) NOT NULL DEFAULT 'NEW',
   `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `updatedAt` DATETIME(3) NOT NULL,
+  `adminNotes` TEXT NULL,
+  `scheduledAt` DATETIME(3) NULL,
+  `followUpAt` DATETIME(3) NULL,
+  `whatsappStatus` VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+  `whatsappError` TEXT NULL,
+  `whatsappMessageId` VARCHAR(255) NULL,
   PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE=InnoDB;
 

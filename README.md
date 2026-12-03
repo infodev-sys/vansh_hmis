@@ -1,3 +1,7 @@
+# Vansh HMIS 4.1.6 — Demo booking management and WhatsApp alerts
+
+**Important for existing installations:** Back up and import `database/demo-booking-upgrade.sql` before deploying this version. See [DEMO-BOOKING-V4.1.6.md](DEMO-BOOKING-V4.1.6.md) for admin workflow, Hostinger deployment and optional WhatsApp setup.
+
 # Vansh HMIS 4.1.0 — MySQL2 development candidate
 
 This package is derived from the V4.0.5 Single Hospital source. It replaces Prisma Client and CLI with the mysql2 Promise connection pool, parameterized SQL, and decimal.js for financial calculations. The existing application-level query interface is retained by a custom compatibility layer in `lib/mysql-adapter.js`, rather than rewriting every workflow. The 110 existing physical table definitions and historical SQL migrations are preserved; no data migration or ORM-generated code is needed for an already complete database.
